@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#18120f" />
+  <meta name="theme-color" content="#17110e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Estudio Médico" />
@@ -137,6 +137,23 @@
     }
     .top-link:hover { background: var(--surface-2); color: var(--text); }
 
+    /* Botón de panel lateral (solo visible en Tablet) */
+    .tablet-drawer-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .tablet-drawer-btn:hover { border-color: var(--accent); color: var(--sand); }
+
     .icon-btn {
       width: 32px;
       height: 32px;
@@ -162,7 +179,7 @@
       padding: 24px 28px 20px;
     }
 
-    /* ---------- CABECERA DE PÁGINA NOTION + PROPIEDADES ---------- */
+    /* ---------- CABECERA ESCRITORIO / TABLET ---------- */
     .page-header {
       padding-bottom: 20px;
       margin-bottom: 22px;
@@ -214,7 +231,7 @@
       margin-top: 4px;
     }
 
-    .mobile-quick-actions { display: none; gap: 8px; flex-wrap: wrap; }
+    .tablet-quick-actions { display: none; gap: 7px; flex-wrap: wrap; }
 
     /* Propiedades estilo Notion */
     .props-list {
@@ -222,7 +239,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      max-width: 620px;
+      max-width: 640px;
     }
     .prop-row {
       display: grid;
@@ -247,7 +264,7 @@
       min-width: 0;
     }
     .mini-bar {
-      width: 110px;
+      width: 118px;
       height: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -281,7 +298,68 @@
       color: var(--sand);
     }
 
-    /* ---------- LAYOUT 2 COLUMNAS ---------- */
+    /* ---------- TARJETA COMPACTA (SOLO CELULAR < 640px) ---------- */
+    .mob-header {
+      display: none;
+      background:
+        radial-gradient(120% 160% at 95% 100%, rgba(207, 127, 82, 0.24) 0%, transparent 62%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mob-prog-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .mob-prog-row strong { font-size: 13.5px; color: var(--text); }
+    .mob-prog-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mob-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .mob-act-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .mob-act-btn.primary {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-color: var(--paper);
+      font-weight: 750;
+    }
+    .mob-act-btn.parcial-on {
+      background: rgba(224, 154, 74, 0.18);
+      border-color: rgba(224, 154, 74, 0.5);
+      color: var(--sand);
+    }
+    .mob-act-btn:disabled { opacity: 0.55; }
+
+    /* ---------- LAYOUT 2 COLUMNAS (PC ≥ 1024px) ---------- */
     .columns {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 268px;
@@ -295,7 +373,7 @@
       max-width: 100%;
     }
 
-    /* ---------- TABS SUBRAYADAS TIPO NOTION ---------- */
+    /* ---------- TABS SUBRAYADAS TIPO NOTION (PC Y TABLET) ---------- */
     .tabs-bar {
       width: 100%;
       border-bottom: 1px solid var(--border);
@@ -346,7 +424,7 @@
       color: var(--sand);
     }
 
-    /* ---------- BARRA DE BÚSQUEDA + VISTA LISTA/GALERÍA ---------- */
+    /* ---------- BARRA DE BÚSQUEDA + VISTA ---------- */
     .toolbar {
       display: flex;
       align-items: center;
@@ -570,7 +648,27 @@
     .tag.ia { background: rgba(120, 184, 142, 0.15); border-color: rgba(120, 184, 142, 0.34); color: var(--ok); }
     .tag.parcial { background: rgba(224, 154, 74, 0.18); border-color: rgba(224, 154, 74, 0.42); color: var(--sand); }
 
-    /* ---------- COLUMNA DERECHA: NOTEBOOKS / MATERIAS ---------- */
+    /* ---------- COLUMNA DERECHA (PC) / DRAWER (TABLET) / SHEET (CELULAR) ---------- */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 7, 5, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .drawer-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .drawer-head-title { font-size: 15px; font-weight: 800; }
+
     .side-col {
       display: flex;
       flex-direction: column;
@@ -689,6 +787,75 @@
     .action-btn.primary:hover { filter: brightness(0.94); }
     .action-btn:disabled { opacity: 0.55; cursor: wait; }
 
+    /* ---------- BARRA INFERIOR (SOLO CELULAR < 640px) ---------- */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + var(--safe-bottom));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
+    }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 2px 5px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 650;
+      cursor: pointer;
+      position: relative;
+    }
+    .bnav-ico { font-size: 17px; line-height: 1; position: relative; }
+    .bnav-btn.active {
+      color: var(--sand);
+      background: var(--accent-soft);
+    }
+    .bnav-badge {
+      position: absolute;
+      top: -4px;
+      right: -11px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 9.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .bnav-btn.active .bnav-badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #17110e;
+    }
+    .bnav-dot {
+      display: none;
+      position: absolute;
+      top: -2px;
+      right: -5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .bnav-dot.show { display: block; }
+
     /* ---------- MODAL TIPO PÁGINA NOTION ("TEMPLATE MEDICINA") ---------- */
     .modal-bg {
       position: fixed;
@@ -696,12 +863,10 @@
       background: rgba(10, 7, 5, 0.78);
       backdrop-filter: blur(5px);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 24px;
       z-index: 80;
-    }
-    @media (min-width: 700px) {
-      .modal-bg { align-items: center; padding: 24px; }
     }
     .modal-bg.show { display: flex; }
 
@@ -711,13 +876,10 @@
       width: 100%;
       max-width: 780px;
       max-height: 92vh;
-      border-radius: 20px 20px 0 0;
+      border-radius: 18px;
       overflow-y: auto;
-      padding: 22px 18px calc(18px + var(--safe-bottom));
+      padding: 28px 32px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-    @media (min-width: 700px) {
-      .modal { border-radius: 18px; padding: 28px 32px 20px; }
     }
 
     .doc-top {
@@ -733,17 +895,19 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 32px;
+      min-width: 32px;
       height: 32px;
+      padding: 0 10px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 13.5px;
+      font-weight: 650;
       flex-shrink: 0;
     }
     .close-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     .doc-title {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.25;
@@ -877,7 +1041,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 13px;
+      padding: 11px 13px;
       border-radius: 10px;
       font-size: 13.5px;
       margin-top: 7px;
@@ -912,13 +1076,13 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-bottom: 8px;
       cursor: pointer;
       transition: border-color 0.15s;
     }
     .fc-card:hover { border-color: var(--accent); }
-    .fc-q { font-weight: 650; font-size: 13.8px; line-height: 1.45; }
+    .fc-q { font-weight: 650; font-size: 14px; line-height: 1.45; }
     .fc-a {
       display: none;
       margin-top: 9px;
@@ -938,11 +1102,11 @@
       position: sticky;
       bottom: 0;
       background: var(--surface);
-      padding: 12px 0 4px;
+      padding: 12px 0 calc(4px + var(--safe-bottom));
       border-top: 1px solid var(--border);
     }
     .rate-btn {
-      padding: 10px 4px;
+      padding: 11px 4px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -960,7 +1124,7 @@
 
     .parcial-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .parcial-chip {
-      padding: 8px 13px;
+      padding: 9px 13px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -984,7 +1148,7 @@
       color: var(--text);
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 14px;
       outline: none;
     }
     .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
@@ -1029,30 +1193,142 @@
       text-align: center;
     }
 
-    /* ---------- RESPONSIVE (TABLET Y CELULAR) ---------- */
-    @media (max-width: 880px) {
-      .workspace { padding: 16px 14px; }
-      .columns {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
-      }
-      .side-col { position: static; }
-      .mobile-quick-actions { display: flex; margin-top: 10px; }
-      .desktop-only-action { display: none; }
-      .top-strip { padding: calc(10px + var(--safe-top)) 14px 10px; }
+    /* =====================================================================
+       MODO TABLET (640px – 1023px): lectura amplia + panel lateral deslizable
+       ===================================================================== */
+    @media (max-width: 1023px) {
+      .workspace { padding: 18px 20px 24px; }
+      .top-strip { padding: calc(10px + var(--safe-top)) 18px 10px; }
+      .tablet-drawer-btn { display: inline-flex; }
       .top-link { display: none; }
-      .page-title { font-size: 22px; }
-      .page-sub { font-size: 13px; }
-      .prop-row { grid-template-columns: 124px minmax(0, 1fr); }
-      .mini-bar { width: 88px; }
+      .columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .s-kbd { display: none; }
+
+      /* Encabezado compacto para tablet */
+      .page-header { padding-bottom: 16px; margin-bottom: 16px; }
+      .page-cover-glow { height: 38px; margin-bottom: -18px; }
+      .page-icon { width: 42px; height: 42px; font-size: 20px; border-radius: 11px; margin-bottom: 8px; }
+      .page-title { font-size: 23px; }
+      .tablet-quick-actions { display: flex; }
+      .props-list {
+        max-width: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 16px;
+        margin-top: 12px;
+      }
+      .prop-row { grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+
+      /* Galería de 2 columnas cómoda en tablet */
+      .cards-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      /* Panel lateral deslizable desde la derecha en tablet */
+      .drawer-head { display: flex; }
+      .side-col {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 320px;
+        max-width: 86vw;
+        background: var(--bg);
+        border-left: 1px solid var(--border);
+        padding: calc(18px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));
+        overflow-y: auto;
+        z-index: 60;
+        transform: translateX(104%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
+      }
+      .side-col.open { transform: translateX(0); }
+    }
+
+    /* =====================================================================
+       MODO CELULAR (< 640px): una mano, bottom nav, sheet de materias y cápsula full-screen
+       ===================================================================== */
+    @media (max-width: 639px) {
+      body { padding-bottom: calc(82px + var(--safe-bottom)); }
+      .top-strip { padding: calc(9px + var(--safe-top)) 14px 9px; }
+      .tablet-drawer-btn { display: none; }
+      .workspace { padding: 12px 12px 16px; }
+
+      /* Ocultar cabecera alta de escritorio y tabs superiores */
+      .page-header { display: none; }
+      .tabs-bar { display: none; }
+
+      /* Mostrar cabecera de bolsillo + barra inferior */
+      .mob-header { display: flex; }
+      .bottom-nav { display: grid; }
+      .desktop-only-action { display: none; }
+
+      /* Tarjetas limpias y lectura cómoda */
+      .toolbar { margin-bottom: 10px; }
+      .search-box input { padding: 9px 12px 9px 32px; font-size: 13.5px; }
+      .note-card { padding: 13px 14px; }
+      .note-title { font-size: 14.5px; }
       .cards-gallery { grid-template-columns: minmax(0, 1fr); }
+
+      /* Panel de Materias convertido en Bottom Sheet */
+      .side-col {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: 82vh;
+        border-left: none;
+        border-top: 1px solid var(--border-strong);
+        border-radius: 20px 20px 0 0;
+        padding: 16px 16px calc(22px + var(--safe-bottom));
+        transform: translateY(105%);
+        box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55);
+      }
+      .side-col.open { transform: translateY(0); }
+
+      /* Cápsula a pantalla completa en celular */
+      .modal-bg { padding: 0; align-items: flex-end; }
+      #modalCapsula .modal {
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        padding: 0 16px 0;
+        display: flex;
+        flex-direction: column;
+      }
+      #modalCapsula .doc-top {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--surface);
+        margin: 0 -16px 14px;
+        padding: calc(12px + var(--safe-top)) 16px 11px;
+        border-bottom: 1px solid var(--border);
+      }
+      #modalCapsula .doc-title { font-size: 20px; }
+      #modalCapsula .rate-grid {
+        margin: 20px -16px 0;
+        padding: 12px 14px calc(12px + var(--safe-bottom));
+      }
+      #modalCapsula .rate-btn { padding: 13px 4px; font-size: 12.5px; }
+
+      /* Modales secundarios como bottom sheet */
+      #modalParciales .modal,
+      #modalBiblio .modal {
+        border-radius: 20px 20px 0 0;
+        padding: 20px 16px calc(20px + var(--safe-bottom));
+        max-height: 88dvh;
+      }
+
+      .toast { bottom: calc(76px + var(--safe-bottom)); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Barra superior minimalista -->
+  <!-- Barra superior -->
   <header class="top-strip">
     <div class="breadcrumbs">
       <span>🩺</span>
@@ -1061,6 +1337,7 @@
       <span id="bcContext">Hoy / Vencidos</span>
     </div>
     <div class="top-right">
+      <button class="tablet-drawer-btn" id="btnTabletDrawer" onclick="abrirDrawer()">📚 Materias</button>
       <a class="top-link" href="https://rafaellogs21-art.github.io/boveda-medica/" target="_blank" rel="noopener">Bóveda Médica ↗</a>
       <a class="top-link" href="https://rafaellogs21-art.github.io/mi-asistente/" target="_blank" rel="noopener">Lucy ↗</a>
       <button class="icon-btn" id="btnRefresh" title="Sincronizar agenda" onclick="cargarAgenda(true)">↻</button>
@@ -1069,7 +1346,7 @@
   </header>
 
   <div class="workspace">
-    <!-- Encabezado tipo Notion + Propiedades -->
+    <!-- Encabezado tipo Notion (PC y Tablet) -->
     <section class="page-header">
       <div class="page-cover-glow"></div>
       <div class="page-icon">🩺</div>
@@ -1078,9 +1355,9 @@
           <h1 class="page-title">Estudio Médico · Micro-Repaso</h1>
           <div class="page-sub">Sistema de repaso espaciado SM-2 conectado con Google Drive</div>
         </div>
-        <div class="mobile-quick-actions">
-          <button class="chip chip-cta" id="btnProcMob" onclick="procesarAhora()">⚡ Procesar</button>
-          <button class="chip" id="btnParcMob" onclick="abrirModalParciales()">🎯 Parciales</button>
+        <div class="tablet-quick-actions">
+          <button class="chip chip-cta" id="btnProcTab" onclick="procesarAhora()">⚡ Procesar</button>
+          <button class="chip" id="btnParcTab" onclick="abrirModalParciales()">🎯 Parciales</button>
           <button class="chip" onclick="abrirModalBiblio()">+ Biblioteca</button>
         </div>
       </div>
@@ -1107,15 +1384,32 @@
       </div>
     </section>
 
-    <!-- Cuerpo en 2 columnas: Notas (izq) + Notebooks/Materias (der) -->
+    <!-- Cabecera compacta de bolsillo (solo Celular) -->
+    <section class="mob-header">
+      <div class="mob-prog-row">
+        <strong id="progTextM">0 / 0 repasados hoy</strong>
+        <span id="progPctM" style="color:var(--sand);font-weight:700;">0%</span>
+      </div>
+      <div class="mob-prog-bar"><div class="mini-bar-fill" id="progFillM"></div></div>
+      <div class="mob-actions-row">
+        <button class="mob-act-btn primary" id="btnProcMob" onclick="procesarAhora()">⚡ Procesar</button>
+        <button class="mob-act-btn" id="btnParcMob" onclick="abrirModalParciales()">🎯 Parciales</button>
+        <button class="mob-act-btn" onclick="abrirModalBiblio()">+ Biblio</button>
+      </div>
+    </section>
+
+    <!-- Fondo oscuro del drawer/sheet en Tablet y Celular -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="cerrarDrawer()"></div>
+
+    <!-- Cuerpo en 2 columnas (PC) / 1 columna + Drawer (Tablet/Celular) -->
     <div class="columns">
       <main>
         <div class="tabs-bar">
           <nav class="tabs-list">
-            <button class="tab active" data-tab="hoy" onclick="cambiarTab('hoy', this)">🔥 Hoy / Vencidos <span class="tab-cnt" id="cntHoy">0</span></button>
-            <button class="tab" data-tab="semana" onclick="cambiarTab('semana', this)">📅 Próximos 7 días <span class="tab-cnt" id="cntSem">0</span></button>
-            <button class="tab" data-tab="todos" onclick="cambiarTab('todos', this)">📚 Todos (30 días) <span class="tab-cnt" id="cntTod">0</span></button>
-            <button class="tab" data-tab="biblio" onclick="cambiarTab('biblio', this)">📖 Biblioteca <span class="tab-cnt" id="cntBib">0</span></button>
+            <button class="tab active" data-tab="hoy" onclick="cambiarTab('hoy')">🔥 Hoy / Vencidos <span class="tab-cnt" id="cntHoy">0</span></button>
+            <button class="tab" data-tab="semana" onclick="cambiarTab('semana')">📅 Próximos 7 días <span class="tab-cnt" id="cntSem">0</span></button>
+            <button class="tab" data-tab="todos" onclick="cambiarTab('todos')">📚 Todos (30 días) <span class="tab-cnt" id="cntTod">0</span></button>
+            <button class="tab" data-tab="biblio" onclick="cambiarTab('biblio')">📖 Biblioteca <span class="tab-cnt" id="cntBib">0</span></button>
           </nav>
         </div>
 
@@ -1135,8 +1429,13 @@
         <div id="listaContainer"><div class="empty">Cargando agenda médica...</div></div>
       </main>
 
-      <!-- Columna derecha estilo Notion Notebooks -->
-      <aside class="side-col">
+      <!-- Columna derecha en PC · Drawer lateral en Tablet · Bottom Sheet en Celular -->
+      <aside class="side-col" id="sideDrawer">
+        <div class="drawer-head">
+          <span class="drawer-head-title">📚 Materias y Accesos</span>
+          <button class="close-btn" onclick="cerrarDrawer()">✕</button>
+        </div>
+
         <div>
           <div class="side-block-title">
             <span>Notebooks / Materias</span>
@@ -1147,7 +1446,7 @@
 
         <div>
           <div class="side-block-title"><span>🎯 Modo Parcial</span></div>
-          <div class="parcial-box" id="sideParcialBox" onclick="abrirModalParciales()">
+          <div class="parcial-box" id="sideParcialBox" onclick="cerrarDrawer(); abrirModalParciales()">
             <div class="parcial-box-title" id="sideParcialTitle">Sin parciales activos</div>
             <div class="parcial-box-sub" id="sideParcialSub">Toca para activar una materia por 3 días y subir todos sus temas a Hoy.</div>
           </div>
@@ -1156,15 +1455,13 @@
         <div>
           <div class="side-block-title"><span>⚡ Accesos</span></div>
           <div class="action-stack">
-            <button class="action-btn primary desktop-only-action" id="btnProcesar" onclick="procesarAhora()">
+            <button class="action-btn primary desktop-only-action" id="btnProcesar" onclick="cerrarDrawer(); procesarAhora()">
               <span>⚡ Procesar ahora</span><span>→</span>
             </button>
-            <button class="action-btn desktop-only-action" onclick="abrirModalBiblio()">
+            <button class="action-btn desktop-only-action" onclick="cerrarDrawer(); abrirModalBiblio()">
               <span>+ Agregar a Biblioteca</span><span>📖</span>
             </button>
-            <button class="action-btn desktop-only-action" onclick="abrirModalParciales()">
-              <span>Gestionar Parciales</span><span>🎯</span>
-            </button>
+          
             <a class="action-btn" href="https://rafaellogs21-art.github.io/boveda-medica/" target="_blank" rel="noopener">
               <span>Bóveda Médica</span><span>↗</span>
             </a>
@@ -1177,7 +1474,31 @@
     </div>
   </div>
 
-  <!-- Modal: Página de Cápsula (estilo Notion Template Medicina) -->
+  <!-- Barra de navegación inferior fija (solo Celular) -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="bnav-btn active" data-tab="hoy" onclick="cambiarTab('hoy')">
+      <span class="bnav-ico">🔥<span class="bnav-badge" id="cntHoyM">0</span></span>
+      <span>Hoy</span>
+    </button>
+    <button class="bnav-btn" data-tab="semana" onclick="cambiarTab('semana')">
+      <span class="bnav-ico">📅<span class="bnav-badge" id="cntSemM">0</span></span>
+      <span>7 días</span>
+    </button>
+    <button class="bnav-btn" data-tab="todos" onclick="cambiarTab('todos')">
+      <span class="bnav-ico">📚<span class="bnav-badge" id="cntTodM">0</span></span>
+      <span>30 días</span>
+    </button>
+    <button class="bnav-btn" data-tab="biblio" onclick="cambiarTab('biblio')">
+      <span class="bnav-ico">📖<span class="bnav-badge" id="cntBibM">0</span></span>
+      <span>Biblio</span>
+    </button>
+    <button class="bnav-btn" id="bnavMat" onclick="abrirDrawer()">
+      <span class="bnav-ico">🗂️<span class="bnav-dot" id="dotMatM"></span></span>
+      <span>Materias</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Página de Cápsula -->
   <div class="modal-bg" id="modalCapsula" onclick="if(event.target===this) cerrarModal('modalCapsula')">
     <div class="modal" id="modalCapsulaBody"></div>
   </div>
@@ -1317,6 +1638,16 @@
       renderTodo();
     }
 
+    function abrirDrawer() {
+      document.getElementById("sideDrawer").classList.add("open");
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function cerrarDrawer() {
+      document.getElementById("sideDrawer").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
     function filtrarItemsTab(tab) {
       const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
       const lim7 = new Date(hoy.getTime() + 7 * 86400000);
@@ -1361,25 +1692,43 @@
       const itemsHoy = filtrarItemsTab("hoy");
       const itemsSem = filtrarItemsTab("semana");
       const itemsTod = filtrarItemsTab("todos");
+      const bibCount = (DATA.bibliografia || []).length;
 
+      // Contadores PC / Tablet
       document.getElementById("cntHoy").textContent = itemsHoy.length;
       document.getElementById("cntSem").textContent = itemsSem.length;
       document.getElementById("cntTod").textContent = itemsTod.length;
-      document.getElementById("cntBib").textContent = (DATA.bibliografia || []).length;
+      document.getElementById("cntBib").textContent = bibCount;
 
+      // Contadores Celular (Bottom Nav)
+      document.getElementById("cntHoyM").textContent = itemsHoy.length;
+      document.getElementById("cntSemM").textContent = itemsSem.length;
+      document.getElementById("cntTodM").textContent = itemsTod.length;
+      document.getElementById("cntBibM").textContent = bibCount;
+      document.getElementById("dotMatM").classList.toggle("show", FILTRO_ACTUAL !== "ALL" && FILTRO_ACTUAL !== "PRE");
+
+      // Progreso
       const pendientesHoy = itemsHoy.length;
       const totalHoy = pendientesHoy + (DATA.repasadosHoy || 0);
       const pct = totalHoy > 0 ? Math.round((DATA.repasadosHoy / totalHoy) * 100) : 100;
-      document.getElementById("progText").textContent = (DATA.repasadosHoy || 0) + " / " + totalHoy + " repasados";
+      const progLabel = (DATA.repasadosHoy || 0) + " / " + totalHoy + " repasados";
+
+      document.getElementById("progText").textContent = progLabel;
       document.getElementById("progFill").style.width = pct + "%";
       document.getElementById("progPct").textContent = pct + "%";
 
+      document.getElementById("progTextM").textContent = progLabel + " hoy";
+      document.getElementById("progFillM").style.width = pct + "%";
+      document.getElementById("progPctM").textContent = pct + "%";
+
+      // Parciales
       const parcKeys = Object.keys(DATA.parcialesActivos || {});
       const propP = document.getElementById("propParcial");
       const sidePBox = document.getElementById("sideParcialBox");
       const sidePTitle = document.getElementById("sideParcialTitle");
       const sidePSub = document.getElementById("sideParcialSub");
       const mobP = document.getElementById("btnParcMob");
+      const tabP = document.getElementById("btnParcTab");
 
       if (parcKeys.length > 0) {
         const resumenP = parcKeys.map(function(m) { return m + " (" + DATA.parcialesActivos[m].diasRestantes + "d)"; }).join(" · ");
@@ -1388,19 +1737,23 @@
         sidePBox.classList.add("on");
         sidePTitle.textContent = parcKeys.join(" + ");
         sidePSub.textContent = "Activo en " + parcKeys.length + (parcKeys.length === 1 ? " materia" : " materias") + " · temas subidos a Hoy";
-        if (mobP) mobP.textContent = "🎯 Parciales (" + parcKeys.length + ")";
+        if (mobP) { mobP.textContent = "🎯 Parcial (" + parcKeys.length + ")"; mobP.classList.add("parcial-on"); }
+        if (tabP) { tabP.textContent = "🎯 Parciales (" + parcKeys.length + ")"; tabP.classList.add("active"); }
       } else {
         propP.textContent = "Sin parciales activos";
         propP.classList.remove("parcial-on");
         sidePBox.classList.remove("on");
         sidePTitle.textContent = "Sin parciales activos";
         sidePSub.textContent = "Toca para activar una materia por 3 días y subir todos sus temas a Hoy.";
-        if (mobP) mobP.textContent = "🎯 Parciales";
+        if (mobP) { mobP.textContent = "🎯 Parciales"; mobP.classList.remove("parcial-on"); }
+        if (tabP) { tabP.textContent = "🎯 Parciales"; tabP.classList.remove("active"); }
       }
 
+      // Breadcrumb
       const tabLabels = { hoy: "Hoy / Vencidos", semana: "Próximos 7 días", todos: "Todos (30 días)", biblio: "Biblioteca" };
-      document.getElementById("bcContext").textContent = tabLabels[TAB_ACTUAL] + (FILTRO_ACTUAL !== "ALL" && FILTRO_ACTUAL !== "PRE" ? (" / " + FILTRO_ACTUAL) : "");
+      document.getElementById("bcContext").textContent = tabLabels[TAB_ACTUAL] + (FILTRO_ACTUAL !== "ALL" && FILTRO_ACTUAL !== "PRE" ? (" · " + FILTRO_ACTUAL) : "");
 
+      // Sidebar / Drawer Notebooks
       renderNotebooks(TAB_ACTUAL === "biblio" ? (DATA.bibliografia || []) : filtrarItemsTab(TAB_ACTUAL));
 
       if (TAB_ACTUAL === "biblio") {
@@ -1426,14 +1779,14 @@
       });
 
       document.getElementById("sideMatCount").textContent = todasMats.length;
-      let html = '<button class="nb-row ' + (FILTRO_ACTUAL === "ALL" ? "active" : "") + '" data-filtro="ALL">' +
+      let html = '<button class="nb-row ' + (FILTRO_ACTUAL === "ALL" ? "active" : "") + '" data-nb-filtro="ALL">' +
         '<span class="nb-left"><span class="nb-dot" style="background:var(--accent)"></span><span class="nb-name">Todas las materias</span></span>' +
         '<span class="nb-cnt">' + listaBase.length + '</span></button>';
 
       todasMats.forEach(function(m) {
         const c = conteo[m] || 0;
         const esParcial = !!DATA.parcialesActivos[m];
-        html += '<button class="nb-row ' + (FILTRO_ACTUAL === m ? "active" : "") + '" data-filtro="' + esc(m) + '">' +
+        html += '<button class="nb-row ' + (FILTRO_ACTUAL === m ? "active" : "") + '" data-nb-filtro="' + esc(m) + '">' +
           '<span class="nb-left"><span class="nb-dot" style="background:' + colorMateria(m) + '"></span>' +
           '<span class="nb-name">' + (esParcial ? "🎯 " : "") + esc(m) + '</span></span>' +
           '<span class="nb-cnt">' + c + '</span></button>';
@@ -1707,19 +2060,23 @@
         ? '<div class="sec-band b6">' + (sec++) + '. Profundizar en NotebookLM</div><div class="nlm-box">' + esc(nlmLimpio) + '</div>'
         : "";
 
+      const esCel = window.innerWidth < 640;
+
       document.getElementById("modalCapsulaBody").innerHTML =
         '<div class="doc-top">' +
-          '<span>Estudio Médico / <strong>' + esc(c.materia) + '</strong></span>' +
-          '<button class="close-btn" onclick="cerrarModal(\'modalCapsula\')">✕</button>' +
+          '<span>' + (esCel ? '<strong>' + esc(c.materia) + '</strong>' : 'Estudio Médico / <strong>' + esc(c.materia) + '</strong>') + '</span>' +
+          '<button class="close-btn" onclick="cerrarModal(\'modalCapsula\')">' + (esCel ? '← Volver' : '✕') + '</button>' +
         '</div>' +
-        '<h2 class="doc-title">' + esc(c.tema) + '</h2>' +
-        '<div class="doc-props">' +
-          '<div><div class="doc-prop-k">Notebook / Materia</div><div class="doc-prop-v">' + esc(c.materia) + '</div></div>' +
-          '<div><div class="doc-prop-k">Tipo</div><div class="doc-prop-v">' + (c.esPreEstudio ? "📘 Pre-estudio" : "⚡ Post-clase") + '</div></div>' +
-          '<div><div class="doc-prop-k">Próximo repaso</div><div class="doc-prop-v">' + esc(c.proximoRepaso) + ' · Int ' + esc(c.intervalo) + 'd</div></div>' +
-          '<div><div class="doc-prop-k">Fuentes</div><div class="doc-prop-v">' + fuentesHtml + '</div></div>' +
+        '<div style="flex:1;">' +
+          '<h2 class="doc-title">' + esc(c.tema) + '</h2>' +
+          '<div class="doc-props">' +
+            '<div><div class="doc-prop-k">Notebook / Materia</div><div class="doc-prop-v">' + esc(c.materia) + '</div></div>' +
+            '<div><div class="doc-prop-k">Tipo</div><div class="doc-prop-v">' + (c.esPreEstudio ? "📘 Pre-estudio" : "⚡ Post-clase") + '</div></div>' +
+            '<div><div class="doc-prop-k">Próximo repaso</div><div class="doc-prop-v">' + esc(c.proximoRepaso) + ' · Int ' + esc(c.intervalo) + 'd</div></div>' +
+            '<div><div class="doc-prop-k">Fuentes</div><div class="doc-prop-v">' + fuentesHtml + '</div></div>' +
+          '</div>' +
+          resumenHtml + visualHtml + perlasHtml + casoHtml + fcHtml + nlmHtml +
         '</div>' +
-        resumenHtml + visualHtml + perlasHtml + casoHtml + fcHtml + nlmHtml +
         '<div class="rate-grid">' +
           '<button class="rate-btn r1" data-rate="otra_vez" data-id="' + esc(c.id) + '">Otra vez</button>' +
           '<button class="rate-btn r2" data-rate="dificil" data-id="' + esc(c.id) + '">Difícil</button>' +
@@ -1728,6 +2085,8 @@
         '</div>';
 
       document.getElementById("modalCapsula").classList.add("show");
+      document.getElementById("modalCapsulaBody").scrollTop = 0;
+
       if (c.visual && c.visual.tipo === "mermaid" && c.visual.codigo) {
         renderMermaidSeguro(c.visual.codigo, c.id);
       }
@@ -1815,8 +2174,10 @@
     async function procesarAhora() {
       const btn = document.getElementById("btnProcesar");
       const btnM = document.getElementById("btnProcMob");
+      const btnT = document.getElementById("btnProcTab");
       if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳ Procesando...</span><span></span>"; }
       if (btnM) { btnM.disabled = true; btnM.textContent = "⏳ Procesando..."; }
+      if (btnT) { btnT.disabled = true; btnT.textContent = "⏳ Procesando..."; }
       try {
         const res = await fetch(API_URL + "?accion=procesar");
         const json = await res.json();
@@ -1828,15 +2189,19 @@
       } finally {
         if (btn) { btn.disabled = false; btn.innerHTML = "<span>⚡ Procesar ahora</span><span>→</span>"; }
         if (btnM) { btnM.disabled = false; btnM.textContent = "⚡ Procesar"; }
+        if (btnT) { btnT.disabled = false; btnT.textContent = "⚡ Procesar"; }
       }
     }
 
-    function cambiarTab(tab, el) {
+    function cambiarTab(tab) {
       TAB_ACTUAL = tab;
       FILTRO_ACTUAL = "ALL";
-      document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
-      el.classList.add("active");
+      document.querySelectorAll("[data-tab]").forEach(function(el) {
+        el.classList.toggle("active", el.dataset.tab === tab);
+      });
+      cerrarDrawer();
       renderTodo();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function cerrarModal(id) {
@@ -1844,6 +2209,14 @@
     }
 
     document.addEventListener("click", function(e) {
+      const nb = e.target.closest("[data-nb-filtro]");
+      if (nb) {
+        FILTRO_ACTUAL = nb.dataset.nbFiltro;
+        cerrarDrawer();
+        renderTodo();
+        return;
+      }
+
       const chip = e.target.closest("[data-filtro]");
       if (chip) { FILTRO_ACTUAL = chip.dataset.filtro; renderTodo(); return; }
 
@@ -1870,6 +2243,7 @@
         cerrarModal("modalCapsula");
         cerrarModal("modalParciales");
         cerrarModal("modalBiblio");
+        cerrarDrawer();
       }
     });
 
