@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1c1411" />
+  <meta name="theme-color" content="#18120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Estudio Médico" />
@@ -13,49 +13,70 @@
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <style>
+    /* ===== PALETA CAFÉ ESPRESSO (POR DEFECTO) ===== */
     :root {
-      --bg: #120f0d;
-      --surface: #1d1815;
-      --surface-2: #28211d;
-      --surface-3: #332a25;
-      --paper: #f6f1ea;
-      --paper-ink: #1a1412;
-      --border: #362c27;
-      --border-strong: #4d3f37;
-      --text: #f5efe8;
-      --muted: #b0a298;
-      --accent: #d48256;
-      --accent-soft: rgba(212, 130, 86, 0.16);
-      --sand: #e8c3a3;
-      --parcial: #e59a46;
-      --purple: #c59fe0;
-      --ok: #68b984;
-      --warn: #e2b45a;
-      --bad: #e06d60;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
+      --bg: #17110e;
+      --surface: #221a15;
+      --surface-2: #2b211b;
+      --surface-hover: #332720;
+      --paper: #f6efe6;
+      --paper-ink: #1a120e;
+      --border: #3a2d25;
+      --border-strong: #534034;
+      --text: #f3ebe2;
+      --text-soft: #d5c7bb;
+      --muted: #a49386;
+      --accent: #cf7f52;
+      --accent-soft: rgba(207, 127, 82, 0.16);
+      --sand: #e8be9c;
+      --parcial: #e09a4a;
+      --ok: #78b88e;
+      --warn: #dfb45e;
+      --bad: #dc7264;
+      --purple: #c5a2db;
+
+      /* Bandas numeradas tipo Notion Template Medicina (en tonos café armónicos) */
+      --band-1: rgba(207, 127, 82, 0.17);
+      --band-2: rgba(197, 162, 219, 0.15);
+      --band-3: rgba(120, 184, 142, 0.15);
+      --band-4: rgba(223, 180, 94, 0.16);
+      --band-5: rgba(132, 174, 194, 0.15);
+      --band-6: rgba(176, 138, 114, 0.18);
+
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.34);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
+    /* ===== PALETA CAFÉ CON LECHE (MODO CLARO OPCIONAL) ===== */
     [data-theme="light"] {
-      --bg: #f3ede5;
-      --surface: #ffffff;
-      --surface-2: #f7f2eb;
-      --surface-3: #ede4d9;
-      --paper: #1d1613;
-      --paper-ink: #f7f2eb;
-      --border: #e3d8cb;
-      --border-strong: #cbbba8;
-      --text: #1c1512;
-      --muted: #706259;
-      --accent: #a65229;
-      --accent-soft: rgba(166, 82, 41, 0.11);
-      --sand: #8c4824;
-      --parcial: #b86c16;
-      --purple: #78489c;
-      --ok: #267848;
-      --warn: #a67414;
-      --bad: #b83b32;
-      --shadow: 0 8px 24px rgba(40, 24, 15, 0.08);
+      --bg: #f6f0e8;
+      --surface: #fcf8f3;
+      --surface-2: #efe6da;
+      --surface-hover: #e9dccd;
+      --paper: #261b15;
+      --paper-ink: #faf4ec;
+      --border: #e1d4c4;
+      --border-strong: #c8b5a0;
+      --text: #241914;
+      --text-soft: #4e3d33;
+      --muted: #7f6c5f;
+      --accent: #a6542b;
+      --accent-soft: rgba(166, 84, 43, 0.11);
+      --sand: #874320;
+      --parcial: #b56817;
+      --ok: #2d764a;
+      --warn: #9c6c12;
+      --bad: #b53d32;
+      --purple: #764a96;
+
+      --band-1: #f5e2d7;
+      --band-2: #efe4f2;
+      --band-3: #e3ede4;
+      --band-4: #f5ebd5;
+      --band-5: #e2ecf1;
+      --band-6: #ede4db;
+
+      --shadow: 0 6px 20px rgba(48, 28, 16, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -65,71 +86,53 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 16px calc(76px + var(--safe-bottom));
+      padding-bottom: calc(64px + var(--safe-bottom));
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .app {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    /* ---------- BARRA SUPERIOR EDITORIAL ---------- */
-    .nav-bar {
+    /* ---------- TOP BAR TIPO NOTION ---------- */
+    .top-strip {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
     }
-    .brand {
+    .breadcrumbs {
       display: flex;
       align-items: center;
-      gap: 11px;
-    }
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--paper);
-      color: var(--paper-ink);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .brand-sub {
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 13px;
       color: var(--muted);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .nav-tools {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .nav-link {
+    .breadcrumbs strong { color: var(--text); font-weight: 650; }
+    .bc-sep { opacity: 0.45; }
+
+    .top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .top-link {
       text-decoration: none;
       color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      transition: 0.15s;
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
     }
-    .nav-link:hover { color: var(--text); border-color: var(--border-strong); }
+    .top-link:hover { background: var(--surface-2); color: var(--text); }
+
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -143,171 +146,264 @@
     .icon-btn.spinning { animation: spin 0.9s linear infinite; pointer-events: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ---------- HERO PROGRESO (INSPIRADO EN DUNAS TERRACOTA) ---------- */
-    .hero-card {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(120% 130% at 92% 105%, rgba(208, 122, 78, 0.42) 0%, rgba(124, 68, 40, 0.18) 42%, transparent 72%),
-        linear-gradient(135deg, #241b16 0%, #191310 100%);
-      border: 1px solid #3c2e26;
-      border-radius: 22px;
-      padding: 20px 22px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-      color: #f6f1ea;
-    }
-    [data-theme="light"] .hero-card {
-      background:
-        radial-gradient(115% 130% at 92% 105%, rgba(212, 130, 86, 0.44) 0%, rgba(140, 72, 36, 0.22) 45%, transparent 72%),
-        linear-gradient(135deg, #2b201a 0%, #1c1512 100%);
-      border-color: #3a2b22;
+    /* ---------- CONTENEDOR PRINCIPAL ---------- */
+    .workspace {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 28px 20px;
     }
 
-    .hero-top {
+    /* ---------- CABECERA DE PÁGINA NOTION + PROPIEDADES ---------- */
+    .page-header {
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .page-cover-glow {
+      height: 54px;
+      border-radius: 14px;
+      margin-bottom: -24px;
+      background:
+        radial-gradient(90% 180% at 88% 100%, rgba(207, 127, 82, 0.48) 0%, rgba(128, 69, 39, 0.24) 45%, transparent 78%),
+        linear-gradient(120deg, #2b1f18 0%, #3d2a20 50%, #241914 100%);
+      border: 1px solid var(--border);
+    }
+    .page-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--paper-ink);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      margin-left: 16px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    .page-title-row {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 14px;
-      position: relative;
-      z-index: 1;
+      gap: 12px;
     }
-    .hero-eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #e4b592;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
-    .hero-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #ffffff;
+    .page-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 4px;
     }
-    .hero-actions {
+
+    .mobile-quick-actions { display: none; gap: 8px; flex-wrap: wrap; }
+
+    /* Propiedades estilo Notion */
+    .props-list {
+      margin-top: 16px;
       display: flex;
+      flex-direction: column;
       gap: 8px;
+      max-width: 620px;
+    }
+    .prop-row {
+      display: grid;
+      grid-template-columns: 158px 1fr;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .prop-key {
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+    .prop-val {
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
-
-    .btn {
-      border: 1px solid var(--border);
+    .mini-bar {
+      width: 130px;
+      height: 6px;
       background: var(--surface-2);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.14s, background 0.15s, border-color 0.15s;
-      text-decoration: none;
-    }
-    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
-
-    .btn.cta-paper {
-      background: #ffffff;
-      color: #181210;
-      border-color: #ffffff;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
-    }
-    .btn.cta-paper:hover { background: #f3e9df; border-color: #f3e9df; }
-
-    .btn.cta-ghost {
-      background: rgba(255, 255, 255, 0.1);
-      color: #f6f1ea;
-      border-color: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(8px);
-    }
-    .btn.cta-ghost:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.35); }
-    .btn.parcial-active {
-      background: rgba(229, 154, 70, 0.22);
-      border-color: #e59a46;
-      color: #fde3bc;
-    }
-    .btn.primary {
-      background: var(--paper);
-      color: var(--paper-ink);
-      border-color: var(--paper);
-    }
-
-    .progress-wrap {
-      margin-top: 18px;
-      position: relative;
-      z-index: 1;
-    }
-    .progress-label {
-      font-size: 12.5px;
-      color: rgba(246, 241, 234, 0.78);
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 7px;
-    }
-    .progress-label strong { color: #ffffff; font-weight: 700; }
-    .progress-bar {
-      height: 7px;
-      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
     }
-    .progress-fill {
+    .mini-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #f6f1ea, #e8b38b);
       width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--sand));
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
+    }
+    .prop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .prop-pill.parcial-on {
+      background: rgba(224, 154, 74, 0.18);
+      border-color: rgba(224, 154, 74, 0.45);
+      color: var(--sand);
     }
 
-    /* ---------- BARRA SEGMENTADA FLOTANTE (ESTILO SQUARESPACE) ---------- */
-    .tabs-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 5px;
+    /* ---------- LAYOUT 2 COLUMNAS (NOTION NOTES + NOTEBOOKS) ---------- */
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ---------- TABS SUBRAYADAS TIPO NOTION ---------- */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
+    }
+    .tabs-list {
       display: flex;
       gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
-      box-shadow: var(--shadow);
     }
-    .tabs-shell::-webkit-scrollbar { display: none; }
+    .tabs-list::-webkit-scrollbar { display: none; }
+
     .tab {
-      flex: 1;
-      min-width: max-content;
       background: transparent;
       border: none;
+      border-bottom: 2px solid transparent;
       color: var(--muted);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 650;
+      padding: 9px 12px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.16s, color 0.16s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s, border-color 0.15s;
+      margin-bottom: -1px;
     }
     .tab:hover { color: var(--text); }
     .tab.active {
-      background: var(--paper);
-      color: var(--paper-ink);
-      font-weight: 750;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+    .tab-cnt {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .tab.active .tab-cnt {
+      background: var(--accent-soft);
+      color: var(--sand);
     }
 
-    /* ---------- CHIPS DE FILTRO ---------- */
+    .view-switch {
+      display: flex;
+      gap: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .view-btn.active {
+      background: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    /* ---------- BARRA DE BÚSQUEDA + CHIPS ---------- */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 190px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box .s-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 12px;
+      pointer-events: none;
+    }
+    .search-box .s-kbd {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
@@ -315,15 +411,15 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 7px 13px;
-      border-radius: 999px;
+      padding: 5px 11px;
+      border-radius: 8px;
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       transition: 0.15s;
     }
-    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip:hover { color: var(--text); border-color: var(--border-strong); }
     .chip.active {
       background: var(--accent-soft);
       border-color: var(--accent);
@@ -333,121 +429,254 @@
       background: var(--paper);
       color: var(--paper-ink);
       border-color: var(--paper);
+      font-weight: 700;
     }
 
-    /* ---------- ACORDEONES POR MATERIA ---------- */
-    .accordion {
+    /* ---------- TARJETAS NOTION (LISTA Y GALERÍA) ---------- */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cards-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 12px;
+    }
+
+    .note-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      margin-bottom: 14px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .accordion.parcial {
-      border-color: var(--parcial);
-      box-shadow: 0 0 0 1px rgba(229, 154, 70, 0.25), var(--shadow);
-    }
-    .acc-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 18px;
+      border-radius: 13px;
+      padding: 14px 16px;
       cursor: pointer;
-      user-select: none;
-      border-left: 4px solid var(--mat-color, var(--accent));
-      transition: background 0.15s;
-    }
-    .acc-header:hover { background: var(--surface-2); }
-    .acc-title {
       display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 700;
-      font-size: 15.5px;
-      letter-spacing: -0.01em;
-      flex-wrap: wrap;
-    }
-    .badge-count {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-    .badge-parcial {
-      background: rgba(229, 154, 70, 0.16);
-      color: #f4c686;
-      border: 1px solid rgba(229, 154, 70, 0.42);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-    [data-theme="light"] .badge-parcial { color: #9c560a; }
-    .acc-chevron { color: var(--muted); transition: transform 0.2s; font-size: 12px; }
-    .accordion.open .acc-chevron { transform: rotate(180deg); }
-    .acc-body { display: none; border-top: 1px solid var(--border); }
-    .accordion.open .acc-body { display: block; }
-
-    /* ---------- FILAS DE TEMAS Y BIBLIOTECA ---------- */
-    .item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      transition: background 0.15s;
+      flex-direction: column;
+      gap: 8px;
       text-decoration: none;
       color: inherit;
+      transition: border-color 0.15s, background 0.15s, transform 0.14s;
+      position: relative;
+      overflow: hidden;
     }
-    .item-row:last-child { border-bottom: none; }
-    .item-row:hover { background: var(--surface-2); }
-    .item-main { flex: 1; min-width: 0; }
-    .item-title {
-      font-size: 14.5px;
-      font-weight: 650;
-      color: var(--text);
-      margin-bottom: 5px;
-      line-height: 1.35;
+    .note-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--mat-color, var(--accent));
+      opacity: 0.85;
     }
-    .item-meta {
-      font-size: 12px;
-      color: var(--muted);
+    .note-card:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .note-card.is-parcial {
+      border-color: rgba(224, 154, 74, 0.55);
+    }
+
+    .cards-gallery .note-card {
+      min-height: 174px;
+      justify-content: space-between;
+      padding: 0;
+    }
+    .cards-gallery .note-card::before { display: none; }
+    .cards-gallery .card-preview-area {
+      padding: 13px 14px 11px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      flex: 1;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cards-gallery .card-foot-area {
+      padding: 11px 14px 12px;
       display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .note-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+    }
+    .note-snippet {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .note-meta {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
     }
-    .pill-type {
+
+    .tag {
       font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
+      padding: 2px 7px;
+      border-radius: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--text-soft);
       font-weight: 600;
     }
-    .pill-pre { background: var(--accent-soft); border-color: rgba(212, 130, 86, 0.35); color: var(--sand); }
-    .pill-arq { background: rgba(197, 159, 224, 0.14); border-color: rgba(197, 159, 224, 0.34); color: var(--purple); }
-    .pill-ia { background: rgba(104, 185, 132, 0.15); border-color: rgba(104, 185, 132, 0.36); color: var(--ok); }
+    .tag.pre { background: var(--accent-soft); border-color: rgba(207, 127, 82, 0.35); color: var(--sand); }
+    .tag.arq { background: rgba(197, 162, 219, 0.14); border-color: rgba(197, 162, 219, 0.32); color: var(--purple); }
+    .tag.ia { background: rgba(120, 184, 142, 0.15); border-color: rgba(120, 184, 142, 0.34); color: var(--ok); }
+    .tag.parcial { background: rgba(224, 154, 74, 0.18); border-color: rgba(224, 154, 74, 0.42); color: var(--sand); }
 
-    /* ---------- MODALES ---------- */
+    /* ---------- COLUMNA DERECHA: NOTEBOOKS / MATERIAS ---------- */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 66px;
+    }
+    .side-block-title {
+      font-size: 13.5px;
+      font-weight: 750;
+      color: var(--text);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .notebook-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nb-row {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .nb-row:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .nb-row.active {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      color: var(--sand);
+      font-weight: 700;
+    }
+    .nb-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .nb-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .nb-cnt {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .parcial-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .parcial-box:hover { border-color: var(--accent); }
+    .parcial-box.on {
+      background: linear-gradient(135deg, rgba(224, 154, 74, 0.14), rgba(207, 127, 82, 0.08));
+      border-color: rgba(224, 154, 74, 0.48);
+    }
+    .parcial-box-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .parcial-box-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    .action-stack { display: flex; flex-direction: column; gap: 7px; }
+    .action-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .action-btn:hover { background: var(--surface-2); border-color: var(--accent); }
+    .action-btn.primary {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-color: var(--paper);
+      font-weight: 750;
+    }
+    .action-btn.primary:hover { filter: brightness(0.94); }
+    .action-btn:disabled { opacity: 0.55; cursor: wait; }
+
+    /* ---------- MODAL TIPO PÁGINA NOTION ("TEMPLATE MEDICINA") ---------- */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(10, 7, 5, 0.8);
-      backdrop-filter: blur(6px);
+      background: rgba(10, 7, 5, 0.78);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 60;
+      z-index: 80;
     }
-    @media (min-width: 680px) {
+    @media (min-width: 700px) {
       .modal-bg { align-items: center; padding: 24px; }
     }
     .modal-bg.show { display: flex; }
@@ -456,75 +685,106 @@
       background: var(--surface);
       border: 1px solid var(--border);
       width: 100%;
-      max-width: 740px;
+      max-width: 780px;
       max-height: 92vh;
-      border-radius: 22px 22px 0 0;
+      border-radius: 20px 20px 0 0;
       overflow-y: auto;
-      padding: 22px 20px calc(18px + var(--safe-bottom));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      padding: 24px 24px calc(18px + var(--safe-bottom));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    @media (min-width: 680px) {
-      .modal { border-radius: 22px; padding: 24px; }
+    @media (min-width: 700px) {
+      .modal { border-radius: 18px; padding: 28px 32px 20px; }
     }
-    .modal-head {
+
+    .doc-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
     }
     .close-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 15px;
       flex-shrink: 0;
     }
     .close-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    .sec-title {
-      font-size: 11px;
+    .doc-title {
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin: 18px 0 9px;
-      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 14px;
     }
+
+    /* Propiedades horizontales como "Achieving flow" */
+    .doc-props {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px 14px;
+      padding: 12px 0 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .doc-prop-k { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .doc-prop-v { font-size: 13px; font-weight: 650; color: var(--text); }
+
+    /* Bandas numeradas tipo "Template Medicina" */
+    .sec-band {
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-band.b1 { background: var(--band-1); }
+    .sec-band.b2 { background: var(--band-2); }
+    .sec-band.b3 { background: var(--band-3); }
+    .sec-band.b4 { background: var(--band-4); }
+    .sec-band.b5 { background: var(--band-5); }
+    .sec-band.b6 { background: var(--band-6); }
+
     .box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 13px 15px;
       font-size: 14px;
-      line-height: 1.55;
-      margin-bottom: 8px;
+      line-height: 1.58;
     }
 
-    /* Cuadrícula Bento 2x2 */
+    /* Bento 2x2 */
     .bento-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 520px) { .bento-grid { grid-template-columns: 1fr 1fr; } }
     .bento-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
+      border-radius: 12px;
+      padding: 12px 14px;
     }
     .bento-label {
       font-size: 11px;
       font-weight: 750;
       color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
     }
-    .bento-val { font-size: 13.5px; line-height: 1.48; color: var(--text); }
+    .bento-val { font-size: 13.5px; line-height: 1.5; color: var(--text); }
 
     /* Bloque Visual Camaleón */
     .flow-wrap { display: flex; flex-direction: column; gap: 0; }
@@ -532,19 +792,19 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 11px 14px;
+      border-radius: 10px;
+      padding: 10px 13px;
       font-size: 13.5px;
       line-height: 1.45;
     }
-    .flow-arrow { text-align: center; color: var(--accent); font-size: 15px; font-weight: 800; padding: 3px 0; }
+    .flow-arrow { text-align: center; color: var(--accent); font-size: 14px; font-weight: 800; padding: 3px 0; }
 
     .comp-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
       background: var(--surface-2);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
     }
@@ -555,16 +815,16 @@
       vertical-align: top;
       line-height: 1.45;
     }
-    .comp-table th { background: var(--surface-3); color: var(--sand); font-weight: 700; font-size: 12px; }
+    .comp-table th { background: var(--surface-hover); color: var(--sand); font-weight: 700; font-size: 12px; }
     .comp-table tr:last-child td { border-bottom: none; }
     .comp-crit { color: var(--muted); font-weight: 650; width: 26%; }
 
     .sem-grid { display: flex; flex-direction: column; gap: 8px; }
-    .sem-card { border-radius: 12px; padding: 11px 14px; font-size: 13.5px; line-height: 1.45; border: 1px solid transparent; }
-    .sem-v { background: rgba(104, 185, 132, 0.12); border-color: rgba(104, 185, 132, 0.34); }
-    .sem-a { background: rgba(226, 180, 90, 0.12); border-color: rgba(226, 180, 90, 0.36); }
-    .sem-r { background: rgba(224, 109, 96, 0.13); border-color: rgba(224, 109, 96, 0.38); }
-    .sem-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .sem-card { border-radius: 10px; padding: 10px 13px; font-size: 13.5px; line-height: 1.45; border: 1px solid transparent; }
+    .sem-v { background: rgba(120, 184, 142, 0.12); border-color: rgba(120, 184, 142, 0.35); }
+    .sem-a { background: rgba(223, 180, 94, 0.12); border-color: rgba(223, 180, 94, 0.36); }
+    .sem-r { background: rgba(220, 114, 100, 0.13); border-color: rgba(220, 114, 100, 0.38); }
+    .sem-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
     .sem-v .sem-lbl { color: var(--ok); }
     .sem-a .sem-lbl { color: var(--warn); }
     .sem-r .sem-lbl { color: var(--bad); }
@@ -572,22 +832,22 @@
     .mermaid-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 14px;
       overflow-x: auto;
       text-align: center;
     }
     .mermaid-box svg { max-width: 100%; height: auto; }
 
-    /* Perlas, Caso, Giro invertido, NotebookLM */
+    /* Perlas, Caso, Giro, Flashcards, NotebookLM */
+    .perla-list { display: flex; flex-direction: column; gap: 7px; }
     .perla {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      padding: 10px 13px;
-      border-radius: 11px;
+      padding: 9px 13px;
+      border-radius: 9px;
       font-size: 13.5px;
-      margin-bottom: 8px;
       line-height: 1.48;
     }
 
@@ -599,44 +859,42 @@
       border: 1px solid var(--border);
       color: var(--text);
       padding: 10px 13px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-size: 13.5px;
       margin-top: 7px;
       cursor: pointer;
       transition: 0.15s;
     }
-    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-3); }
-    .opt-btn.correct { background: rgba(104, 185, 132, 0.18); border-color: var(--ok); color: var(--ok); font-weight: 650; }
-    .opt-btn.wrong { background: rgba(224, 109, 96, 0.18); border-color: var(--bad); color: var(--bad); }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
+    .opt-btn.correct { background: rgba(120, 184, 142, 0.18); border-color: var(--ok); color: var(--ok); font-weight: 650; }
+    .opt-btn.wrong { background: rgba(220, 114, 100, 0.18); border-color: var(--bad); color: var(--bad); }
 
     .giro-box {
       margin-top: 10px;
-      background: rgba(229, 154, 70, 0.12);
-      border: 1px solid rgba(229, 154, 70, 0.38);
-      border-radius: 11px;
-      padding: 11px 13px;
+      background: rgba(224, 154, 74, 0.12);
+      border: 1px solid rgba(224, 154, 74, 0.38);
+      border-radius: 10px;
+      padding: 10px 13px;
       font-size: 13px;
       color: var(--sand);
       line-height: 1.48;
     }
     .nlm-box {
-      margin-top: 14px;
-      background: rgba(197, 159, 224, 0.1);
-      border: 1px solid rgba(197, 159, 224, 0.34);
-      border-radius: 13px;
+      background: rgba(197, 162, 219, 0.1);
+      border: 1px solid rgba(197, 162, 219, 0.34);
+      border-radius: 11px;
       padding: 12px 14px;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--purple);
-      line-height: 1.48;
+      line-height: 1.5;
     }
 
-    /* Flashcards estilo ficha de papel */
     .fc-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px 14px;
-      margin-bottom: 9px;
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
       cursor: pointer;
       transition: border-color 0.15s;
     }
@@ -644,8 +902,8 @@
     .fc-q { font-weight: 650; font-size: 13.8px; line-height: 1.45; }
     .fc-a {
       display: none;
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 9px;
+      padding-top: 9px;
       border-top: 1px dashed var(--border-strong);
       color: var(--ok);
       font-size: 13.5px;
@@ -658,7 +916,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-top: 20px;
+      margin-top: 22px;
       position: sticky;
       bottom: 0;
       background: var(--surface);
@@ -666,27 +924,27 @@
       border-top: 1px solid var(--border);
     }
     .rate-btn {
-      padding: 11px 6px;
-      border-radius: 12px;
+      padding: 10px 6px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
       font-size: 12.5px;
       cursor: pointer;
-      transition: transform 0.12s, background 0.15s;
+      transition: 0.14s;
     }
     .rate-btn:hover { transform: translateY(-1px); }
-    .rate-btn.r1 { border-color: rgba(224, 109, 96, 0.55); color: var(--bad); }
-    .rate-btn.r2 { border-color: rgba(226, 180, 90, 0.55); color: var(--warn); }
-    .rate-btn.r3 { border-color: rgba(212, 130, 86, 0.6); color: var(--sand); }
+    .rate-btn.r1 { border-color: rgba(220, 114, 100, 0.55); color: var(--bad); }
+    .rate-btn.r2 { border-color: rgba(223, 180, 94, 0.55); color: var(--warn); }
+    .rate-btn.r3 { border-color: rgba(207, 127, 82, 0.6); color: var(--sand); }
     .rate-btn.r4 { background: var(--paper); border-color: var(--paper); color: var(--paper-ink); }
 
     /* Parciales y Formulario Biblioteca */
     .parcial-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .parcial-chip {
-      padding: 9px 14px;
-      border-radius: 999px;
+      padding: 8px 13px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -695,7 +953,7 @@
       cursor: pointer;
     }
     .parcial-chip.on {
-      background: rgba(229, 154, 70, 0.2);
+      background: rgba(224, 154, 74, 0.2);
       border-color: var(--parcial);
       color: var(--sand);
     }
@@ -708,18 +966,30 @@
       border: 1px solid var(--border);
       color: var(--text);
       padding: 10px 12px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-size: 13.5px;
       outline: none;
     }
     .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
 
+    .fuentes-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+    .src-link {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--sand);
+      background: var(--accent-soft);
+      border: 1px solid rgba(207, 127, 82, 0.35);
+      padding: 4px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+
     .empty {
       text-align: center;
-      padding: 46px 20px;
+      padding: 44px 20px;
       background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: 18px;
+      border-radius: 14px;
       color: var(--muted);
       font-size: 14px;
     }
@@ -735,102 +1005,179 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
       display: none;
       z-index: 120;
     }
 
-    @media (max-width: 560px) {
-      body { padding: 12px 12px calc(70px + var(--safe-bottom)); }
-      .hero-card { padding: 18px 16px; border-radius: 18px; }
-      .hero-title { font-size: 19px; }
-      .nav-link { display: none; }
-      .acc-header { padding: 14px; }
-      .item-row { padding: 13px 14px; }
+    /* ---------- RESPONSIVE (TABLET Y CELULAR) ---------- */
+    @media (max-width: 880px) {
+      .workspace { padding: 18px 16px; }
+      .columns { grid-template-columns: 1fr; gap: 22px; }
+      .side-col { position: static; }
+      .mobile-quick-actions { display: flex; margin-top: 12px; }
+      .top-strip { padding: 10px 14px; }
+      .top-link { display: none; }
+      .page-title { font-size: 23px; }
+      .prop-row { grid-template-columns: 132px 1fr; }
+      .s-kbd { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- Cabecera editorial -->
-    <header class="nav-bar">
-      <div class="brand">
-        <div class="brand-mark">E</div>
-        <div>
-          <div class="brand-title">Estudio Médico</div>
-          <div class="brand-sub">Repaso Espaciado · SM-2</div>
-        </div>
-      </div>
-      <div class="nav-tools">
-        <a class="nav-link" href="https://rafaellogs21-art.github.io/boveda-medica/" target="_blank" rel="noopener">Bóveda ↗</a>
-        <a class="nav-link" href="https://rafaellogs21-art.github.io/mi-asistente/" target="_blank" rel="noopener">Lucy ↗</a>
-        <button class="icon-btn" id="btnRefresh" title="Actualizar agenda" onclick="cargarAgenda(true)">↻</button>
-        <button class="icon-btn" id="btnTheme" title="Cambiar tema oscuro / papel" onclick="toggleTheme()">◐</button>
-      </div>
-    </header>
 
-    <!-- Hero de Progreso -->
-    <section class="hero-card">
-      <div class="hero-top">
+  <!-- Barra superior minimalista -->
+  <header class="top-strip">
+    <div class="breadcrumbs">
+      <span>🩺</span>
+      <strong>Estudio Médico</strong>
+      <span class="bc-sep">/</span>
+      <span id="bcContext">Hoy / Vencidos</span>
+    </div>
+    <div class="top-right">
+      <a class="top-link" href="https://rafaellogs21-art.github.io/boveda-medica/" target="_blank" rel="noopener">Bóveda Médica ↗</a>
+      <a class="top-link" href="https://rafaellogs21-art.github.io/mi-asistente/" target="_blank" rel="noopener">Lucy ↗</a>
+      <button class="icon-btn" id="btnRefresh" title="Sincronizar agenda" onclick="cargarAgenda(true)">↻</button>
+      <button class="icon-btn" id="btnTheme" title="Alternar Espresso oscuro / Café claro" onclick="toggleTheme()">◐</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Encabezado tipo Notion + Propiedades -->
+    <section class="page-header">
+      <div class="page-cover-glow"></div>
+      <div class="page-icon">🩺</div>
+      <div class="page-title-row">
         <div>
-          <div class="hero-eyebrow">Sesión de hoy</div>
-          <h1 class="hero-title" id="heroHeadline">Tu agenda clínica</h1>
+          <h1 class="page-title">Estudio Médico · Micro-Repaso</h1>
+          <div class="page-sub">Sistema de repaso espaciado SM-2 conectado con Google Drive</div>
         </div>
-        <div class="hero-actions">
-          <button class="btn cta-ghost" id="btnParciales" onclick="abrirModalParciales()">🎯 Parciales</button>
-          <button class="btn cta-paper" id="btnProcesar" onclick="procesarAhora()">⚡ Procesar</button>
+        <div class="mobile-quick-actions">
+          <button class="chip chip-cta" id="btnProcMob" onclick="procesarAhora()">⚡ Procesar</button>
+          <button class="chip" id="btnParcMob" onclick="abrirModalParciales()">🎯 Parciales</button>
+          <button class="chip" onclick="abrirModalBiblio()">+ Biblioteca</button>
         </div>
       </div>
-      <div class="progress-wrap">
-        <div class="progress-label">
-          <span>Progreso de hoy</span>
-          <strong id="progText">0 / 0 repasados</strong>
+
+      <div class="props-list">
+        <div class="prop-row">
+          <div class="prop-key">◎ Progreso de hoy</div>
+          <div class="prop-val">
+            <strong id="progText">0 / 0 repasados</strong>
+            <div class="mini-bar"><div class="mini-bar-fill" id="progFill"></div></div>
+            <span id="progPct" style="color:var(--muted);font-size:12px;">0%</span>
+          </div>
         </div>
-        <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+        <div class="prop-row">
+          <div class="prop-key">🎯 Modo Parcial</div>
+          <div class="prop-val">
+            <button class="prop-pill" id="propParcial" onclick="abrirModalParciales()">Sin parciales activos</button>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">◷ Estado</div>
+          <div class="prop-val" id="propEstado" style="color:var(--muted);">Cargando agenda...</div>
+        </div>
       </div>
     </section>
 
-    <!-- Barra segmentada de pestañas -->
-    <nav class="tabs-shell">
-      <button class="tab active" data-tab="hoy" onclick="cambiarTab('hoy', this)">🔥 Hoy / Vencidos</button>
-      <button class="tab" data-tab="semana" onclick="cambiarTab('semana', this)">📅 Próximos 7 días</button>
-      <button class="tab" data-tab="todos" onclick="cambiarTab('todos', this)">📚 Todos (30 días)</button>
-      <button class="tab" data-tab="biblio" onclick="cambiarTab('biblio', this)">📖 Biblioteca</button>
-    </nav>
+    <!-- Cuerpo en 2 columnas: Notas (izq) + Notebooks/Materias (der) -->
+    <div class="columns">
+      <main>
+        <div class="tabs-bar">
+          <nav class="tabs-list">
+            <button class="tab active" data-tab="hoy" onclick="cambiarTab('hoy', this)">🔥 Hoy / Vencidos <span class="tab-cnt" id="cntHoy">0</span></button>
+            <button class="tab" data-tab="semana" onclick="cambiarTab('semana', this)">📅 Próximos 7 días <span class="tab-cnt" id="cntSem">0</span></button>
+            <button class="tab" data-tab="todos" onclick="cambiarTab('todos', this)">📚 Todos <span class="tab-cnt" id="cntTod">0</span></button>
+            <button class="tab" data-tab="biblio" onclick="cambiarTab('biblio', this)">📖 Biblioteca <span class="tab-cnt" id="cntBib">0</span></button>
+          </nav>
 
-    <!-- Chips de filtro rápido -->
-    <div class="chips" id="chipsContainer"></div>
+          <div class="view-switch" title="Cambiar vista">
+            <button class="view-btn active" id="vList" onclick="setVista('list')">Lista</button>
+            <button class="view-btn" id="vGrid" onclick="setVista('grid')">Galería</button>
+          </div>
+        </div>
 
-    <!-- Contenido principal -->
-    <main id="listaContainer"><div class="empty">Cargando agenda médica...</div></main>
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="s-ico">🔍</span>
+            <input type="text" id="qSearch" placeholder="Buscar cápsula, tema, materia o recurso..." autocomplete="off" />
+            <span class="s-kbd">Ctrl K</span>
+          </div>
+        </div>
+
+        <div class="chips" id="chipsContainer"></div>
+        <div id="listaContainer"><div class="empty">Cargando agenda médica...</div></div>
+      </main>
+
+      <!-- Columna derecha estilo Notion Notebooks -->
+      <aside class="side-col">
+        <div>
+          <div class="side-block-title">
+            <span>Notebooks / Materias</span>
+            <span id="sideMatCount" style="font-size:11.5px;color:var(--muted);font-weight:600;">0</span>
+          </div>
+          <div class="notebook-list" id="notebooksList"></div>
+        </div>
+
+        <div>
+          <div class="side-block-title"><span>🎯 Modo Parcial</span></div>
+          <div class="parcial-box" id="sideParcialBox" onclick="abrirModalParciales()">
+            <div class="parcial-box-title" id="sideParcialTitle">Sin parciales activos</div>
+            <div class="parcial-box-sub" id="sideParcialSub">Toca para activar una materia por 3 días y subir todos sus temas a Hoy.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="side-block-title"><span>⚡ Acciones</span></div>
+          <div class="action-stack">
+            <button class="action-btn primary" id="btnProcesar" onclick="procesarAhora()">
+              <span>⚡ Procesar ahora</span><span>→</span>
+            </button>
+            <button class="action-btn" onclick="abrirModalBiblio()">
+              <span>+ Agregar a Biblioteca</span><span>📖</span>
+            </button>
+            <button class="action-btn" onclick="abrirModalParciales()">
+              <span>Gestionar Parciales</span><span>🎯</span>
+            </button>
+            <a class="action-btn" href="https://rafaellogs21-art.github.io/boveda-medica/" target="_blank" rel="noopener">
+              <span>Bóveda Médica</span><span>↗</span>
+            </a>
+            <a class="action-btn" href="https://rafaellogs21-art.github.io/mi-asistente/" target="_blank" rel="noopener">
+              <span>Lucy · Asistente</span><span>↗</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </div>
 
-  <!-- Modal: Detalle de Cápsula -->
+  <!-- Modal: Página de Cápsula (estilo Notion Template Medicina) -->
   <div class="modal-bg" id="modalCapsula" onclick="if(event.target===this) cerrarModal('modalCapsula')">
     <div class="modal" id="modalCapsulaBody"></div>
   </div>
 
-  <!-- Modal: Gestor de Parciales (3 días) -->
+  <!-- Modal: Gestor de Parciales -->
   <div class="modal-bg" id="modalParciales" onclick="if(event.target===this) cerrarModal('modalParciales')">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <h3 style="font-size:17px;">🎯 Modo Parcial (3 días)</h3>
-          <p style="font-size:13px;color:var(--muted);margin-top:5px;line-height:1.45;">Activa una o varias materias. Todos sus temas subirán a <strong>Hoy</strong> por 3 días y se apagarán solos.</p>
-        </div>
+    <div class="modal" style="max-width:560px;">
+      <div class="doc-top">
+        <span>Modo Parcial · 3 días</span>
         <button class="close-btn" onclick="cerrarModal('modalParciales')">✕</button>
       </div>
+      <h3 style="font-size:20px;font-weight:800;">🎯 Activar materias en parcial</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5;">Activa una o varias materias. Todos sus temas subirán a <strong>Hoy</strong> por 3 días y se apagarán solos.</p>
       <div class="parcial-grid" id="parcialesGrid"></div>
     </div>
   </div>
 
   <!-- Modal: Agregar Recurso a Biblioteca -->
   <div class="modal-bg" id="modalBiblio" onclick="if(event.target===this) cerrarModal('modalBiblio')">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 style="font-size:17px;">📖 Agregar a Biblioteca</h3>
+    <div class="modal" style="max-width:560px;">
+      <div class="doc-top">
+        <span>Biblioteca · Nuevo recurso</span>
         <button class="close-btn" onclick="cerrarModal('modalBiblio')">✕</button>
       </div>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:14px;">📖 Agregar a Biblioteca</h3>
       <div class="form-group">
         <label>Materia</label>
         <select id="bMateria"></select>
@@ -863,7 +1210,7 @@
           <option value="No">No (solo consulta personal)</option>
         </select>
       </div>
-      <button class="btn primary" style="width:100%;justify-content:center;padding:12px;" onclick="guardarBiblio()">Guardar recurso</button>
+      <button class="action-btn primary" style="justify-content:center;padding:12px;" onclick="guardarBiblio()">Guardar recurso</button>
     </div>
   </div>
 
@@ -871,14 +1218,14 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwJOIo_deXFmnuKgYtaqxyY3TyPrka9dTNvjGhoRizo06zehETtTMzD8ydPVTVs_GObJA/exec";
-    const CACHE_KEY = "estudio_med_cache_v1";
+    const CACHE_KEY = "estudio_med_cache_v2";
 
     let DATA = { agenda: [], parcialesActivos: {}, materias: [], repasadosHoy: 0, bibliografia: [] };
     let TAB_ACTUAL = "hoy";
     let FILTRO_ACTUAL = "ALL";
+    let VISTA_ACTUAL = localStorage.getItem("estudio_vista") || "list";
 
-    // Paleta terrosa/editorial armónica para materias
-    const COLORES = ["#d48256", "#c49a6c", "#74a889", "#c26c62", "#a985bd", "#d6a456", "#719aa8", "#9e7c68"];
+    const COLORES = ["#cf7f52", "#c49a6c", "#78b88e", "#c96f63", "#b491cc", "#dfb45e", "#76a2b5", "#a8836b"];
     function colorMateria(nombre) {
       let hash = 0;
       for (let i = 0; i < nombre.length; i++) hash = nombre.charCodeAt(i) + ((hash << 5) - hash);
@@ -891,12 +1238,33 @@
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
+    function etiquetaBento(b) {
+      const ic = String(b.icono || "").trim();
+      const et = String(b.etiqueta || "").trim();
+      if (!ic) return esc(et);
+      if (et && et.indexOf(ic) === 0) return esc(et);
+      if (et && et.charCodeAt(0) > 255) return esc(et);
+      return esc(ic + " " + et);
+    }
+
+    function extraerPreview(c) {
+      if (Array.isArray(c.bento) && c.bento.length) {
+        return c.bento.slice(0, 2).map(function(b) {
+          const et = b.etiqueta ? (b.etiqueta + ": ") : "";
+          return et + (b.texto || "");
+        }).join(" · ");
+      }
+      if (c.resumen) return String(c.resumen);
+      if (Array.isArray(c.perlas) && c.perlas.length) return String(c.perlas[0]);
+      return "Abre esta cápsula para ver el mapa rápido, esquema visual, caso clínico y flashcards.";
+    }
+
     function toast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => { t.style.display = "none"; }, 2600);
+      toast._t = setTimeout(function() { t.style.display = "none"; }, 2600);
     }
 
     function initTheme() {
@@ -916,11 +1284,29 @@
       }
     }
 
+    function setVista(mode) {
+      VISTA_ACTUAL = mode === "grid" ? "grid" : "list";
+      localStorage.setItem("estudio_vista", VISTA_ACTUAL);
+      document.getElementById("vList").classList.toggle("active", VISTA_ACTUAL === "list");
+      document.getElementById("vGrid").classList.toggle("active", VISTA_ACTUAL === "grid");
+      renderTodo();
+    }
+
+    function filtrarItemsTab(tab) {
+      const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      const lim7 = new Date(hoy.getTime() + 7 * 86400000);
+      return DATA.agenda.filter(function(c) {
+        if (tab === "hoy") return c.vencidoOHoy;
+        if (tab === "semana") return c.vencidoOHoy || new Date(c.proximoRepaso + "T00:00:00") <= lim7;
+        return true;
+      });
+    }
+
     async function cargarAgenda(manual) {
       const btnR = document.getElementById("btnRefresh");
       if (btnR) btnR.classList.add("spinning");
       try {
-        const res = await fetch(`${API_URL}?accion=agenda&dias=30`);
+        const res = await fetch(API_URL + "?accion=agenda&dias=30");
         const json = await res.json();
         if (!json.ok) throw new Error(json.error);
         DATA = {
@@ -930,12 +1316,14 @@
           repasadosHoy: json.repasadosHoy || 0,
           bibliografia: json.bibliografia || []
         };
+        const hora = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+        document.getElementById("propEstado").textContent = "Sincronizado hoy, " + hora;
         try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
         renderTodo();
         if (manual) toast("Agenda sincronizada");
       } catch (e) {
         if (!DATA.agenda.length && !DATA.bibliografia.length) {
-          document.getElementById("listaContainer").innerHTML = `<div class="empty">Error al cargar: ${esc(e.message)}</div>`;
+          document.getElementById("listaContainer").innerHTML = '<div class="empty">Error al cargar: ' + esc(e.message) + '</div>';
         } else if (manual) {
           toast("Sin conexión · mostrando copia guardada");
         }
@@ -944,239 +1332,258 @@
       }
     }
 
-    function filtrarPorTab(items) {
-      const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-      const lim7 = new Date(hoy.getTime() + 7 * 86400000);
-      return items.filter(c => {
-        if (TAB_ACTUAL === "hoy") return c.vencidoOHoy;
-        if (TAB_ACTUAL === "semana") return c.vencidoOHoy || new Date(c.proximoRepaso + "T00:00:00") <= lim7;
-        return true;
-      });
-    }
-
     function renderTodo() {
-      const pendientesHoy = DATA.agenda.filter(c => c.vencidoOHoy).length;
+      const itemsHoy = filtrarItemsTab("hoy");
+      const itemsSem = filtrarItemsTab("semana");
+      const itemsTod = filtrarItemsTab("todos");
+
+      document.getElementById("cntHoy").textContent = itemsHoy.length;
+      document.getElementById("cntSem").textContent = itemsSem.length;
+      document.getElementById("cntTod").textContent = itemsTod.length;
+      document.getElementById("cntBib").textContent = (DATA.bibliografia || []).length;
+
+      // Progreso
+      const pendientesHoy = itemsHoy.length;
       const totalHoy = pendientesHoy + (DATA.repasadosHoy || 0);
       const pct = totalHoy > 0 ? Math.round((DATA.repasadosHoy / totalHoy) * 100) : 100;
-      document.getElementById("progText").textContent = `${DATA.repasadosHoy || 0} / ${totalHoy} repasados`;
-      document.getElementById("progFill").style.width = `${pct}%`;
+      document.getElementById("progText").textContent = (DATA.repasadosHoy || 0) + " / " + totalHoy + " repasados";
+      document.getElementById("progFill").style.width = pct + "%";
+      document.getElementById("progPct").textContent = pct + "%";
 
-      const headline = document.getElementById("heroHeadline");
-      if (pendientesHoy === 0 && totalHoy > 0) headline.textContent = "Meta diaria completada";
-      else if (pendientesHoy === 0) headline.textContent = "Sin pendientes hoy";
-      else headline.textContent = `${pendientesHoy} ${pendientesHoy === 1 ? "tema" : "temas"} por repasar`;
+      // Parciales
+      const parcKeys = Object.keys(DATA.parcialesActivos || {});
+      const propP = document.getElementById("propParcial");
+      const sidePBox = document.getElementById("sideParcialBox");
+      const sidePTitle = document.getElementById("sideParcialTitle");
+      const sidePSub = document.getElementById("sideParcialSub");
+      const mobP = document.getElementById("btnParcMob");
 
-      const numParciales = Object.keys(DATA.parcialesActivos || {}).length;
-      const btnP = document.getElementById("btnParciales");
-      btnP.textContent = numParciales > 0 ? `🎯 Parciales (${numParciales})` : "🎯 Parciales";
-      btnP.classList.toggle("parcial-active", numParciales > 0);
+      if (parcKeys.length > 0) {
+        const resumenP = parcKeys.map(function(m) { return m + " (" + DATA.parcialesActivos[m].diasRestantes + "d)"; }).join(" · ");
+        propP.textContent = "Activo: " + resumenP;
+        propP.classList.add("parcial-on");
+        sidePBox.classList.add("on");
+        sidePTitle.textContent = parcKeys.join(" + ");
+        sidePSub.textContent = "Activo en " + parcKeys.length + (parcKeys.length === 1 ? " materia" : " materias") + " · temas subidos a Hoy";
+        if (mobP) mobP.textContent = "🎯 Parciales (" + parcKeys.length + ")";
+      } else {
+        propP.textContent = "Sin parciales activos";
+        propP.classList.remove("parcial-on");
+        sidePBox.classList.remove("on");
+        sidePTitle.textContent = "Sin parciales activos";
+        sidePSub.textContent = "Toca para activar una materia por 3 días y subir todos sus temas a Hoy.";
+        if (mobP) mobP.textContent = "🎯 Parciales";
+      }
+
+      // Breadcrumb
+      const tabLabels = { hoy: "Hoy / Vencidos", semana: "Próximos 7 días", todos: "Todos (30 días)", biblio: "Biblioteca" };
+      document.getElementById("bcContext").textContent = tabLabels[TAB_ACTUAL] + (FILTRO_ACTUAL !== "ALL" && FILTRO_ACTUAL !== "PRE" ? (" / " + FILTRO_ACTUAL) : "");
+
+      // Sidebar Notebooks
+      renderNotebooks(TAB_ACTUAL === "biblio" ? (DATA.bibliografia || []) : filtrarItemsTab(TAB_ACTUAL));
 
       if (TAB_ACTUAL === "biblio") {
         renderBiblioteca();
         return;
       }
 
-      const visiblesTab = filtrarPorTab(DATA.agenda);
+      const visiblesTab = filtrarItemsTab(TAB_ACTUAL);
       renderChips(visiblesTab);
-      renderAcordeones(visiblesTab);
+      renderCards(visiblesTab);
+    }
+
+    function renderNotebooks(listaBase) {
+      const conteo = {};
+      listaBase.forEach(function(item) {
+        conteo[item.materia] = (conteo[item.materia] || 0) + 1;
+      });
+      const todasMats = Array.from(new Set([].concat(DATA.materias || [], Object.keys(conteo)))).sort(function(a, b) {
+        const pa = DATA.parcialesActivos[a] ? 1 : 0;
+        const pb = DATA.parcialesActivos[b] ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return a.localeCompare(b, "es");
+      });
+
+      document.getElementById("sideMatCount").textContent = todasMats.length;
+      let html = '<button class="nb-row ' + (FILTRO_ACTUAL === "ALL" ? "active" : "") + '" data-filtro="ALL">' +
+        '<span class="nb-left"><span class="nb-dot" style="background:var(--accent)"></span><span class="nb-name">Todas las materias</span></span>' +
+        '<span class="nb-cnt">' + listaBase.length + '</span></button>';
+
+      todasMats.forEach(function(m) {
+        const c = conteo[m] || 0;
+        const esParcial = !!DATA.parcialesActivos[m];
+        html += '<button class="nb-row ' + (FILTRO_ACTUAL === m ? "active" : "") + '" data-filtro="' + esc(m) + '">' +
+          '<span class="nb-left"><span class="nb-dot" style="background:' + colorMateria(m) + '"></span>' +
+          '<span class="nb-name">' + (esParcial ? "🎯 " : "") + esc(m) + '</span></span>' +
+          '<span class="nb-cnt">' + c + '</span></button>';
+      });
+
+      document.getElementById("notebooksList").innerHTML = html;
     }
 
     function renderChips(items) {
-      const preCount = items.filter(c => c.esPreEstudio).length;
+      const preCount = items.filter(function(c) { return c.esPreEstudio; }).length;
       const porMat = {};
-      items.forEach(c => porMat[c.materia] = (porMat[c.materia] || 0) + 1);
+      items.forEach(function(c) { porMat[c.materia] = (porMat[c.materia] || 0) + 1; });
 
-      let html = `<button class="chip ${FILTRO_ACTUAL === 'ALL' ? 'active' : ''}" data-filtro="ALL">Todas (${items.length})</button>`;
+      let html = '<button class="chip ' + (FILTRO_ACTUAL === "ALL" ? "active" : "") + '" data-filtro="ALL">Todas (' + items.length + ')</button>';
       if (preCount > 0) {
-        html += `<button class="chip ${FILTRO_ACTUAL === 'PRE' ? 'active' : ''}" data-filtro="PRE">📘 Pre-estudios (${preCount})</button>`;
+        html += '<button class="chip ' + (FILTRO_ACTUAL === "PRE" ? "active" : "") + '" data-filtro="PRE">📘 Pre-estudios (' + preCount + ')</button>';
       }
-      Object.keys(porMat).sort().forEach(m => {
-        html += `<button class="chip ${FILTRO_ACTUAL === m ? 'active' : ''}" data-filtro="${esc(m)}">${esc(m)} (${porMat[m]})</button>`;
+      Object.keys(porMat).sort().forEach(function(m) {
+        html += '<button class="chip ' + (FILTRO_ACTUAL === m ? "active" : "") + '" data-filtro="' + esc(m) + '">' + esc(m) + ' (' + porMat[m] + ')</button>';
       });
       document.getElementById("chipsContainer").innerHTML = html;
     }
 
-    function renderAcordeones(items) {
-      const filtrados = items.filter(c => {
-        if (FILTRO_ACTUAL === "PRE") return c.esPreEstudio;
-        if (FILTRO_ACTUAL !== "ALL") return c.materia === FILTRO_ACTUAL;
-        return true;
+    function renderCards(items) {
+      const q = (document.getElementById("qSearch").value || "").trim().toLowerCase();
+      const filtrados = items.filter(function(c) {
+        if (FILTRO_ACTUAL === "PRE" && !c.esPreEstudio) return false;
+        if (FILTRO_ACTUAL !== "ALL" && FILTRO_ACTUAL !== "PRE" && c.materia !== FILTRO_ACTUAL) return false;
+        if (!q) return true;
+        const txt = (c.tema + " " + c.materia + " " + (c.arquetipo || "") + " " + extraerPreview(c)).toLowerCase();
+        return txt.indexOf(q) !== -1;
+      }).sort(function(a, b) {
+        const pa = DATA.parcialesActivos[a.materia] ? 1 : 0;
+        const pb = DATA.parcialesActivos[b.materia] ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return String(a.proximoRepaso || "").localeCompare(String(b.proximoRepaso || ""));
       });
 
       const cont = document.getElementById("listaContainer");
       if (filtrados.length === 0) {
-        cont.innerHTML = `<div class="empty">🎉 Todo limpio por aquí. ¡Buen trabajo!</div>`;
+        cont.innerHTML = '<div class="empty">🎉 Todo limpio por aquí. ¡Buen trabajo!</div>';
         return;
       }
 
-      const grupos = {};
-      filtrados.forEach(c => {
-        if (!grupos[c.materia]) grupos[c.materia] = [];
-        grupos[c.materia].push(c);
-      });
+      const cls = VISTA_ACTUAL === "grid" ? "cards-gallery" : "cards-list";
+      cont.innerHTML = '<div class="' + cls + '">' + filtrados.map(function(c) {
+        const color = colorMateria(c.materia);
+        const esParcial = !!DATA.parcialesActivos[c.materia];
+        const preview = extraerPreview(c);
 
-      const materiasOrdenadas = Object.keys(grupos).sort((a, b) => {
-        const pa = DATA.parcialesActivos[a] ? 1 : 0;
-        const pb = DATA.parcialesActivos[b] ? 1 : 0;
-        if (pa !== pb) return pb - pa;
-        return a.localeCompare(b);
-      });
+        const tagsHtml =
+          '<span class="tag ' + (c.esPreEstudio ? "pre" : "") + '">' + (c.esPreEstudio ? "📘 Pre-estudio" : "⚡ Post-clase") + '</span>' +
+          '<span class="tag">' + esc(c.materia) + '</span>' +
+          (c.arquetipo ? '<span class="tag arq">' + esc(c.arquetipo) + '</span>' : '') +
+          (esParcial ? '<span class="tag parcial">🎯 Parcial</span>' : '') +
+          '<span>Int: ' + esc(c.intervalo) + 'd</span>' +
+          '<span>📅 ' + esc(c.proximoRepaso) + '</span>';
 
-      const abrirTodos = materiasOrdenadas.length <= 2 || FILTRO_ACTUAL !== "ALL";
+        if (VISTA_ACTUAL === "grid") {
+          return '<article class="note-card ' + (esParcial ? "is-parcial" : "") + '" style="--mat-color:' + color + '" data-capsula="' + esc(c.id) + '">' +
+            '<div class="card-preview-area">' + esc(preview) + '</div>' +
+            '<div class="card-foot-area">' +
+              '<div class="note-title"><span>' + esc(c.tema) + '</span></div>' +
+              '<div class="note-meta">' + tagsHtml + '</div>' +
+            '</div></article>';
+        }
 
-      cont.innerHTML = materiasOrdenadas.map(mat => {
-        const lista = grupos[mat];
-        const infoParcial = DATA.parcialesActivos[mat];
-        const color = colorMateria(mat);
-
-        const filas = lista.map(c => `
-          <div class="item-row" data-capsula="${esc(c.id)}">
-            <div class="item-main">
-              <div class="item-title">${esc(c.tema)}</div>
-              <div class="item-meta">
-                <span class="pill-type ${c.esPreEstudio ? 'pill-pre' : ''}">${c.esPreEstudio ? '📘 Pre-estudio' : '⚡ Post-clase'}</span>
-                ${c.arquetipo ? `<span class="pill-type pill-arq">${esc(c.arquetipo)}</span>` : ''}
-                <span>📅 ${esc(c.proximoRepaso)}</span>
-                <span>Int: ${esc(c.intervalo)}d</span>
-              </div>
-            </div>
-            <span style="color:var(--muted);font-size:18px;">›</span>
-          </div>
-        `).join("");
-
-        return `
-          <div class="accordion ${infoParcial ? 'parcial' : ''} ${abrirTodos ? 'open' : ''}">
-            <div class="acc-header" style="--mat-color:${color}" onclick="this.parentElement.classList.toggle('open')">
-              <div class="acc-title">
-                <span>${esc(mat)}</span>
-                <span class="badge-count">${lista.length}</span>
-                ${infoParcial ? `<span class="badge-parcial">🎯 Parcial · ${infoParcial.diasRestantes}d</span>` : ''}
-              </div>
-              <span class="acc-chevron">▼</span>
-            </div>
-            <div class="acc-body">${filas}</div>
-          </div>
-        `;
-      }).join("");
+        return '<article class="note-card ' + (esParcial ? "is-parcial" : "") + '" style="--mat-color:' + color + '" data-capsula="' + esc(c.id) + '">' +
+          '<div class="note-title"><span>' + esc(c.tema) + '</span><span style="color:var(--muted);font-size:16px;">›</span></div>' +
+          '<div class="note-meta">' + tagsHtml + '</div>' +
+          '<div class="note-snippet">' + esc(preview) + '</div>' +
+        '</article>';
+      }).join("") + '</div>';
     }
 
     function iconoTipo(tipo) {
       const t = String(tipo || "").toLowerCase();
-      if (t.includes("libro")) return "📘";
-      if (t.includes("art")) return "📄";
-      if (t.includes("gu") || t.includes("gpc")) return "📋";
+      if (t.indexOf("libro") !== -1) return "📘";
+      if (t.indexOf("art") !== -1) return "📄";
+      if (t.indexOf("gu") !== -1 || t.indexOf("gpc") !== -1) return "📋";
       return "🔗";
     }
 
     function renderBiblioteca() {
       const items = DATA.bibliografia || [];
+      const q = (document.getElementById("qSearch").value || "").trim().toLowerCase();
       const porMat = {};
-      items.forEach(b => porMat[b.materia] = (porMat[b.materia] || 0) + 1);
+      items.forEach(function(b) { porMat[b.materia] = (porMat[b.materia] || 0) + 1; });
 
-      let chipsHtml = `<button class="chip chip-cta" onclick="abrirModalBiblio()">+ Agregar recurso</button>`;
-      chipsHtml += `<button class="chip ${FILTRO_ACTUAL === 'ALL' ? 'active' : ''}" data-filtro="ALL">Todos (${items.length})</button>`;
-      Object.keys(porMat).sort().forEach(m => {
-        chipsHtml += `<button class="chip ${FILTRO_ACTUAL === m ? 'active' : ''}" data-filtro="${esc(m)}">${esc(m)} (${porMat[m]})</button>`;
+      let chipsHtml = '<button class="chip chip-cta" onclick="abrirModalBiblio()">+ Agregar recurso</button>';
+      chipsHtml += '<button class="chip ' + (FILTRO_ACTUAL === "ALL" ? "active" : "") + '" data-filtro="ALL">Todos (' + items.length + ')</button>';
+      Object.keys(porMat).sort().forEach(function(m) {
+        chipsHtml += '<button class="chip ' + (FILTRO_ACTUAL === m ? "active" : "") + '" data-filtro="' + esc(m) + '">' + esc(m) + ' (' + porMat[m] + ')</button>';
       });
       document.getElementById("chipsContainer").innerHTML = chipsHtml;
 
-      const filtrados = items.filter(b => FILTRO_ACTUAL === "ALL" || b.materia === FILTRO_ACTUAL);
-      const cont = document.getElementById("listaContainer");
+      const filtrados = items.filter(function(b) {
+        if (FILTRO_ACTUAL !== "ALL" && FILTRO_ACTUAL !== "PRE" && b.materia !== FILTRO_ACTUAL) return false;
+        if (!q) return true;
+        return (b.titulo + " " + b.materia + " " + b.tipo + " " + (b.notas || "")).toLowerCase().indexOf(q) !== -1;
+      });
 
+      const cont = document.getElementById("listaContainer");
       if (filtrados.length === 0) {
-        cont.innerHTML = `<div class="empty">📖 Aún no tienes libros ni artículos registrados.<br><br><button class="btn primary" onclick="abrirModalBiblio()">+ Agregar tu primer libro o artículo</button></div>`;
+        cont.innerHTML = '<div class="empty">📖 Aún no tienes recursos que coincidan.<br><br><button class="chip chip-cta" onclick="abrirModalBiblio()">+ Agregar libro o artículo</button></div>';
         return;
       }
 
-      const grupos = {};
-      filtrados.forEach(b => {
-        if (!grupos[b.materia]) grupos[b.materia] = [];
-        grupos[b.materia].push(b);
-      });
+      const cls = VISTA_ACTUAL === "grid" ? "cards-gallery" : "cards-list";
+      cont.innerHTML = '<div class="' + cls + '">' + filtrados.map(function(b) {
+        const color = colorMateria(b.materia);
+        const tag = b.url ? "a" : "div";
+        const hrefAttr = b.url ? 'href="' + esc(b.url) + '" target="_blank" rel="noopener"' : "";
+        const meta = '<span class="tag">' + esc(b.materia) + '</span>' +
+          '<span class="tag">' + esc(b.tipo) + '</span>' +
+          (b.usarEnIA ? '<span class="tag ia">✨ IA Activa</span>' : '');
 
-      cont.innerHTML = Object.keys(grupos).sort().map(mat => {
-        const lista = grupos[mat];
-        const color = colorMateria(mat);
-        const filas = lista.map(b => {
-          const tag = b.url ? "a" : "div";
-          const hrefAttr = b.url ? `href="${esc(b.url)}" target="_blank" rel="noopener"` : "";
-          return `
-            <${tag} class="item-row" ${hrefAttr}>
-              <div class="item-main">
-                <div class="item-title">${iconoTipo(b.tipo)} ${esc(b.titulo)}</div>
-                <div class="item-meta">
-                  <span class="pill-type">${esc(b.tipo)}</span>
-                  ${b.usarEnIA ? `<span class="pill-type pill-ia">✨ IA Activa</span>` : ''}
-                  ${b.notas ? `<span>${esc(b.notas)}</span>` : ''}
-                </div>
-              </div>
-              <span style="color:var(--accent);font-size:15px;">${b.url ? '↗' : ''}</span>
-            </${tag}>
-          `;
-        }).join("");
+        if (VISTA_ACTUAL === "grid") {
+          return '<' + tag + ' class="note-card" style="--mat-color:' + color + '" ' + hrefAttr + '>' +
+            '<div class="card-preview-area">' + esc(b.notas || "Recurso registrado en tu biblioteca médica.") + '</div>' +
+            '<div class="card-foot-area">' +
+              '<div class="note-title"><span>' + iconoTipo(b.tipo) + ' ' + esc(b.titulo) + '</span><span>' + (b.url ? "↗" : "") + '</span></div>' +
+              '<div class="note-meta">' + meta + '</div>' +
+            '</div></' + tag + '>';
+        }
 
-        return `
-          <div class="accordion open">
-            <div class="acc-header" style="--mat-color:${color}" onclick="this.parentElement.classList.toggle('open')">
-              <div class="acc-title">
-                <span>${esc(mat)}</span>
-                <span class="badge-count">${lista.length}</span>
-              </div>
-              <span class="acc-chevron">▼</span>
-            </div>
-            <div class="acc-body">${filas}</div>
-          </div>
-        `;
-      }).join("");
+        return '<' + tag + ' class="note-card" style="--mat-color:' + color + '" ' + hrefAttr + '>' +
+          '<div class="note-title"><span>' + iconoTipo(b.tipo) + ' ' + esc(b.titulo) + '</span><span style="color:var(--accent);">' + (b.url ? "↗" : "") + '</span></div>' +
+          '<div class="note-meta">' + meta + '</div>' +
+          (b.notas ? '<div class="note-snippet">' + esc(b.notas) + '</div>' : '') +
+        '</' + tag + '>';
+      }).join("") + '</div>';
     }
 
-    function renderBloqueVisual(vis, capsulaId) {
+    function renderBloqueVisual(vis, capsulaId, numSec) {
       if (!vis || !vis.tipo) return "";
-      const titulo = vis.titulo ? `<div class="sec-title">🧩 ${esc(vis.titulo)}</div>` : `<div class="sec-title">🧩 Esquema Visual</div>`;
+      const titulo = '<div class="sec-band b2">' + numSec + '. ' + esc(vis.titulo || "Esquema Visual") + '</div>';
 
       if (vis.tipo === "flujo" && Array.isArray(vis.pasos) && vis.pasos.length) {
-        return titulo + `<div class="flow-wrap">` +
-          vis.pasos.map((p, idx) => `
-            <div class="flow-step">${esc(p)}</div>
-            ${idx < vis.pasos.length - 1 ? '<div class="flow-arrow">↓</div>' : ''}
-          `).join("") + `</div>`;
+        return titulo + '<div class="flow-wrap">' +
+          vis.pasos.map(function(p, idx) {
+            return '<div class="flow-step">' + esc(p) + '</div>' +
+              (idx < vis.pasos.length - 1 ? '<div class="flow-arrow">↓</div>' : '');
+          }).join("") + '</div>';
       }
 
       if (vis.tipo === "comparativa" && Array.isArray(vis.filas) && vis.filas.length) {
-        return titulo + `
-          <table class="comp-table">
-            <thead><tr><th>Criterio</th><th>${esc(vis.colA || "Opción A")}</th><th>${esc(vis.colB || "Opción B")}</th></tr></thead>
-            <tbody>
-              ${vis.filas.map(f => `
-                <tr>
-                  <td class="comp-crit">${esc(f.criterio)}</td>
-                  <td>${esc(f.a)}</td>
-                  <td>${esc(f.b)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>`;
+        return titulo +
+          '<table class="comp-table"><thead><tr><th>Criterio</th><th>' + esc(vis.colA || "Opción A") + '</th><th>' + esc(vis.colB || "Opción B") + '</th></tr></thead><tbody>' +
+          vis.filas.map(function(f) {
+            return '<tr><td class="comp-crit">' + esc(f.criterio) + '</td><td>' + esc(f.a) + '</td><td>' + esc(f.b) + '</td></tr>';
+          }).join("") + '</tbody></table>';
       }
 
       if (vis.tipo === "semaforo") {
-        return titulo + `
-          <div class="sem-grid">
-            ${vis.verde ? `<div class="sem-card sem-v"><div class="sem-lbl">🟢 Hacer / 1ª Línea</div>${esc(vis.verde)}</div>` : ''}
-            ${vis.amarillo ? `<div class="sem-card sem-a"><div class="sem-lbl">🟡 Vigilar / Criterio Clave</div>${esc(vis.amarillo)}</div>` : ''}
-            ${vis.rojo ? `<div class="sem-card sem-r"><div class="sem-lbl">🔴 Nunca Hacer / Red Flag</div>${esc(vis.rojo)}</div>` : ''}
-          </div>`;
+        return titulo + '<div class="sem-grid">' +
+          (vis.verde ? '<div class="sem-card sem-v"><div class="sem-lbl">🟢 Hacer / 1ª Línea</div>' + esc(vis.verde) + '</div>' : '') +
+          (vis.amarillo ? '<div class="sem-card sem-a"><div class="sem-lbl">🟡 Vigilar / Criterio Clave</div>' + esc(vis.amarillo) + '</div>' : '') +
+          (vis.rojo ? '<div class="sem-card sem-r"><div class="sem-lbl">🔴 Nunca Hacer / Red Flag</div>' + esc(vis.rojo) + '</div>' : '') +
+          '</div>';
       }
 
       if (vis.tipo === "mermaid" && vis.codigo) {
-        return `<div id="mermaidWrap_${esc(capsulaId)}">${titulo}<div class="mermaid-box" id="mermaidBox_${esc(capsulaId)}"><span style="color:var(--muted);font-size:12px;">Generando algoritmo...</span></div></div>`;
+        return '<div id="mermaidWrap_' + esc(capsulaId) + '">' + titulo + '<div class="mermaid-box" id="mermaidBox_' + esc(capsulaId) + '"><span style="color:var(--muted);font-size:12px;">Generando algoritmo...</span></div></div>';
       }
-
       return "";
     }
 
     async function renderMermaidSeguro(codigo, capsulaId) {
-      const box = document.getElementById(`mermaidBox_${capsulaId}`);
-      const wrap = document.getElementById(`mermaidWrap_${capsulaId}`);
+      const box = document.getElementById("mermaidBox_" + capsulaId);
+      const wrap = document.getElementById("mermaidWrap_" + capsulaId);
       if (!box || !window.mermaid) return;
       try {
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
@@ -1188,8 +1595,8 @@
         });
         const clean = String(codigo).replace(/```mermaid/gi, "").replace(/```/g, "").trim();
         const uid = "mmd_" + Date.now();
-        const { svg } = await mermaid.render(uid, clean);
-        box.innerHTML = svg;
+        const out = await mermaid.render(uid, clean);
+        box.innerHTML = out.svg;
       } catch (e) {
         if (wrap) wrap.style.display = "none";
       }
@@ -1202,7 +1609,7 @@
       const corr = String(correcta).trim();
       const esBien = txt === corr || (corr.length > 1 && txt.charAt(0).toUpperCase() === corr.charAt(0).toUpperCase() && corr.charAt(1) === ")");
 
-      cont.querySelectorAll(".opt-btn").forEach(b => {
+      cont.querySelectorAll(".opt-btn").forEach(function(b) {
         b.disabled = true;
         const bt = b.getAttribute("data-opt") || "";
         if (bt === corr || (corr.length > 1 && bt.charAt(0).toUpperCase() === corr.charAt(0).toUpperCase() && corr.charAt(1) === ")")) {
@@ -1210,105 +1617,96 @@
         }
       });
       if (!esBien) btn.classList.add("wrong");
-
       const det = cont.parentElement.querySelector("details");
       if (det) det.open = true;
     }
 
     function abrirCapsula(id) {
-      const c = DATA.agenda.find(x => String(x.id) === String(id));
+      const c = DATA.agenda.find(function(x) { return String(x.id) === String(id); });
       if (!c) return;
 
+      let sec = 1;
       const fuentesHtml = (c.fuentes && c.fuentes.length)
-        ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">` +
-          c.fuentes.map((f, i) => `<a class="btn" style="padding:5px 11px;font-size:12px;" href="${esc(f.url)}" target="_blank" rel="noopener">📎 Ver fuente${c.fuentes.length > 1 ? ' ' + (i + 1) : ''}</a>`).join("") +
-          `</div>`
-        : "";
+        ? '<div class="fuentes-row">' +
+          c.fuentes.map(function(f, i) {
+            return '<a class="src-link" href="' + esc(f.url) + '" target="_blank" rel="noopener">📎 Fuente' + (c.fuentes.length > 1 ? " " + (i + 1) : "") + ' ↗</a>';
+          }).join("") + '</div>'
+        : '<span style="color:var(--muted);font-weight:500;">—</span>';
 
       const resumenHtml = (Array.isArray(c.bento) && c.bento.length)
-        ? `<div class="sec-title">⚡ Mapa Rápido (${esc(c.arquetipo || "Resumen")})</div>
-           <div class="bento-grid">
-             ${c.bento.map(b => `
-               <div class="bento-card">
-                 <div class="bento-label">${(() => { const ic = String(b.icono || "").trim(); const et = String(b.etiqueta || "").trim(); return (/^[\p{Extended_Pictographic}]/u.test(et) || !ic) ? esc(et) : `${esc(ic)} ${esc(et)}`; })()}</div>
-                 <div class="bento-val">${esc(b.texto)}</div>
-               </div>
-             `).join("")}
-           </div>`
-        : `<div class="sec-title">⚡ Resumen Modo Guardia</div><div class="box">${esc(c.resumen || "")}</div>`;
+        ? '<div class="sec-band b1">' + (sec++) + '. Mapa Rápido (' + esc(c.arquetipo || "Resumen") + ')</div>' +
+          '<div class="bento-grid">' +
+          c.bento.map(function(b) {
+            return '<div class="bento-card"><div class="bento-label">' + etiquetaBento(b) + '</div><div class="bento-val">' + esc(b.texto) + '</div></div>';
+          }).join("") + '</div>'
+        : '<div class="sec-band b1">' + (sec++) + '. Resumen Modo Guardia</div><div class="box">' + esc(c.resumen || "") + '</div>';
 
-      const visualHtml = renderBloqueVisual(c.visual, c.id);
-      const perlasHtml = (c.perlas || []).map(p => `<div class="perla">${esc(p)}</div>`).join("");
+      const visualHtml = (c.visual && c.visual.tipo) ? renderBloqueVisual(c.visual, c.id, sec++) : "";
+
+      const perlasHtml = (c.perlas && c.perlas.length)
+        ? '<div class="sec-band b3">' + (sec++) + '. Perlas y Discriminadores</div><div class="perla-list">' +
+          c.perlas.map(function(p) { return '<div class="perla">' + esc(p) + '</div>'; }).join("") + '</div>'
+        : "";
 
       const caso = c.caso || {};
       const respFinal = caso.respuesta_correcta || caso.respuesta || "";
       const opcionesHtml = (Array.isArray(caso.opciones) && caso.opciones.length)
-        ? `<div style="margin-top:8px;" data-corr="${esc(respFinal)}">${caso.opciones.map(op =>
-            `<button class="opt-btn" data-opt="${esc(op)}" onclick="elegirOpcion(this)">${esc(op)}</button>`
-          ).join("")}</div>`
+        ? '<div style="margin-top:8px;" data-corr="' + esc(respFinal) + '">' + caso.opciones.map(function(op) {
+            return '<button class="opt-btn" data-opt="' + esc(op) + '" onclick="elegirOpcion(this)">' + esc(op) + '</button>';
+          }).join("") + '</div>'
         : "";
 
-      const casoHtml = caso.vineta ? `
-        <div class="sec-title">🏥 Aplicación Clínica (2º Orden)</div>
-        <div class="box">
-          <p>${esc(caso.vineta)}</p>
-          <p style="margin-top:9px;font-weight:700;color:var(--sand);">${esc(caso.pregunta || "")}</p>
-          ${opcionesHtml}
-          <details style="margin-top:11px;">
-            <summary style="cursor:pointer;color:var(--ok);font-weight:700;font-size:13px;">Ver respuesta y razonamiento</summary>
-            ${respFinal ? `<p style="margin-top:8px;color:var(--ok);font-weight:700;">✅ ${esc(respFinal)}</p>` : ''}
-            ${caso.explicacion ? `<p style="margin-top:6px;color:var(--text);font-size:13.5px;">${esc(caso.explicacion)}</p>` : ''}
-            ${caso.giro_invertido ? `<div class="giro-box"><strong>🔄 ¿Y si cambiara esto?</strong><br>${esc(caso.giro_invertido)}</div>` : ''}
-          </details>
-        </div>` : "";
+      const casoHtml = caso.vineta
+        ? '<div class="sec-band b4">' + (sec++) + '. Aplicación Clínica (2º Orden)</div>' +
+          '<div class="box"><p>' + esc(caso.vineta) + '</p>' +
+          '<p style="margin-top:9px;font-weight:700;color:var(--sand);">' + esc(caso.pregunta || "") + '</p>' +
+          opcionesHtml +
+          '<details style="margin-top:11px;">' +
+            '<summary style="cursor:pointer;color:var(--ok);font-weight:700;font-size:13px;">Ver respuesta y razonamiento</summary>' +
+            (respFinal ? '<p style="margin-top:8px;color:var(--ok);font-weight:700;">✅ ' + esc(respFinal) + '</p>' : '') +
+            (caso.explicacion ? '<p style="margin-top:6px;font-size:13.5px;">' + esc(caso.explicacion) + '</p>' : '') +
+            (caso.giro_invertido ? '<div class="giro-box"><strong>🔄 ¿Y si cambiara esto?</strong><br>' + esc(caso.giro_invertido) + '</div>' : '') +
+          '</details></div>'
+        : "";
 
-      const fcHtml = (c.flashcards && c.flashcards.length) ? `
-        <div class="sec-title">🃏 Flashcards (toca para voltear)</div>
-        ${c.flashcards.map(f => `
-          <div class="fc-card" onclick="this.classList.toggle('flipped')">
-            <div class="fc-q">${esc(f.pregunta || f.frente || "")}</div>
-            <div class="fc-a">${esc(f.respuesta || f.reverso || "")}</div>
-          </div>
-        `).join("")}` : "";
+      const fcHtml = (c.flashcards && c.flashcards.length)
+        ? '<div class="sec-band b5">' + (sec++) + '. Flashcards (toca para voltear)</div>' +
+          c.flashcards.map(function(f) {
+            return '<div class="fc-card" onclick="this.classList.toggle(\'flipped\')">' +
+              '<div class="fc-q">' + esc(f.pregunta || f.frente || "") + '</div>' +
+              '<div class="fc-a">' + esc(f.respuesta || f.reverso || "") + '</div></div>';
+          }).join("")
+        : "";
 
       const nlmLimpio = String(c.notebooklm || "")
         .replace(/^profundizar\s+en\s*:\s*/i, "")
         .replace(/^\[(.*)\]$/, "$1")
         .trim();
       const nlmHtml = nlmLimpio
-        ? `<div class="nlm-box"><strong>📓 Profundizar en NotebookLM</strong><br>${esc(nlmLimpio)}</div>`
+        ? '<div class="sec-band b6">' + (sec++) + '. Profundizar en NotebookLM</div><div class="nlm-box">' + esc(nlmLimpio) + '</div>'
         : "";
 
-      document.getElementById("modalCapsulaBody").innerHTML = `
-        <div class="modal-head">
-          <div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <span class="pill-type pill-pre">${esc(c.materia)}</span>
-              ${c.arquetipo ? `<span class="pill-type pill-arq">${esc(c.arquetipo)}</span>` : ''}
-            </div>
-            <h2 style="font-size:19px;margin-top:8px;line-height:1.3;letter-spacing:-0.01em;">${esc(c.tema)}</h2>
-            ${fuentesHtml}
-          </div>
-          <button class="close-btn" onclick="cerrarModal('modalCapsula')">✕</button>
-        </div>
-
-        ${resumenHtml}
-        ${visualHtml}
-        ${perlasHtml ? `<div class="sec-title">🔑 Perlas y Discriminadores</div>${perlasHtml}` : ""}
-        ${casoHtml}
-        ${fcHtml}
-        ${nlmHtml}
-
-        <div class="rate-grid">
-          <button class="rate-btn r1" data-rate="otra_vez" data-id="${esc(c.id)}">Otra vez</button>
-          <button class="rate-btn r2" data-rate="dificil" data-id="${esc(c.id)}">Difícil</button>
-          <button class="rate-btn r3" data-rate="bien" data-id="${esc(c.id)}">Bien</button>
-          <button class="rate-btn r4" data-rate="facil" data-id="${esc(c.id)}">Fácil</button>
-        </div>
-      `;
+      document.getElementById("modalCapsulaBody").innerHTML =
+        '<div class="doc-top">' +
+          '<span>Estudio Médico / <strong>' + esc(c.materia) + '</strong></span>' +
+          '<button class="close-btn" onclick="cerrarModal(\'modalCapsula\')">✕</button>' +
+        '</div>' +
+        '<h2 class="doc-title">' + esc(c.tema) + '</h2>' +
+        '<div class="doc-props">' +
+          '<div><div class="doc-prop-k">Notebook / Materia</div><div class="doc-prop-v">' + esc(c.materia) + '</div></div>' +
+          '<div><div class="doc-prop-k">Tipo</div><div class="doc-prop-v">' + (c.esPreEstudio ? "📘 Pre-estudio" : "⚡ Post-clase") + '</div></div>' +
+          '<div><div class="doc-prop-k">Próximo repaso</div><div class="doc-prop-v">' + esc(c.proximoRepaso) + ' · Int ' + esc(c.intervalo) + 'd</div></div>' +
+          '<div><div class="doc-prop-k">Fuentes</div><div class="doc-prop-v">' + fuentesHtml + '</div></div>' +
+        '</div>' +
+        resumenHtml + visualHtml + perlasHtml + casoHtml + fcHtml + nlmHtml +
+        '<div class="rate-grid">' +
+          '<button class="rate-btn r1" data-rate="otra_vez" data-id="' + esc(c.id) + '">Otra vez</button>' +
+          '<button class="rate-btn r2" data-rate="dificil" data-id="' + esc(c.id) + '">Difícil</button>' +
+          '<button class="rate-btn r3" data-rate="bien" data-id="' + esc(c.id) + '">Bien</button>' +
+          '<button class="rate-btn r4" data-rate="facil" data-id="' + esc(c.id) + '">Fácil</button>' +
+        '</div>';
 
       document.getElementById("modalCapsula").classList.add("show");
-
       if (c.visual && c.visual.tipo === "mermaid" && c.visual.codigo) {
         renderMermaidSeguro(c.visual.codigo, c.id);
       }
@@ -1318,10 +1716,10 @@
       cerrarModal("modalCapsula");
       toast("Guardando repaso...");
       try {
-        const res = await fetch(`${API_URL}?accion=calificar&id=${encodeURIComponent(id)}&nota=${encodeURIComponent(nota)}`);
+        const res = await fetch(API_URL + "?accion=calificar&id=" + encodeURIComponent(id) + "&nota=" + encodeURIComponent(nota));
         const json = await res.json();
         if (!json.ok) throw new Error(json.error);
-        toast(`✅ Listo · Próximo repaso en ${json.intervalo}d`);
+        toast("✅ Listo · Próximo repaso en " + json.intervalo + "d");
         await cargarAgenda(false);
       } catch (e) {
         toast("❌ Error: " + e.message);
@@ -1332,13 +1730,12 @@
       const grid = document.getElementById("parcialesGrid");
       const mats = DATA.materias || [];
       if (!mats.length) {
-        grid.innerHTML = `<p style="color:var(--muted);font-size:13px;">Aún no hay materias registradas.</p>`;
+        grid.innerHTML = '<p style="color:var(--muted);font-size:13px;">Aún no hay materias registradas.</p>';
       } else {
-        grid.innerHTML = mats.map(m => {
+        grid.innerHTML = mats.map(function(m) {
           const act = DATA.parcialesActivos[m];
-          return `<button class="parcial-chip ${act ? 'on' : ''}" data-parcial="${esc(m)}">
-            ${act ? `🎯 ${esc(m)} (${act.diasRestantes}d)` : esc(m)}
-          </button>`;
+          return '<button class="parcial-chip ' + (act ? "on" : "") + '" data-parcial="' + esc(m) + '">' +
+            (act ? ("🎯 " + esc(m) + " (" + act.diasRestantes + "d)") : esc(m)) + '</button>';
         }).join("");
       }
       document.getElementById("modalParciales").classList.add("show");
@@ -1347,7 +1744,7 @@
     async function toggleParcialUI(materia) {
       toast("Actualizando Modo Parcial...");
       try {
-        const res = await fetch(`${API_URL}?accion=toggle_parcial&materia=${encodeURIComponent(materia)}`);
+        const res = await fetch(API_URL + "?accion=toggle_parcial&materia=" + encodeURIComponent(materia));
         const json = await res.json();
         if (!json.ok) throw new Error(json.error);
         DATA.parcialesActivos = json.activos;
@@ -1360,8 +1757,8 @@
 
     function abrirModalBiblio() {
       const sel = document.getElementById("bMateria");
-      const mats = [...(DATA.materias || []), "General"];
-      sel.innerHTML = mats.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+      const mats = [].concat(DATA.materias || [], ["General"]);
+      sel.innerHTML = mats.map(function(m) { return '<option value="' + esc(m) + '">' + esc(m) + '</option>'; }).join("");
       document.getElementById("bTitulo").value = "";
       document.getElementById("bUrl").value = "";
       document.getElementById("bNotas").value = "";
@@ -1383,7 +1780,7 @@
       cerrarModal("modalBiblio");
       toast("Guardando en Biblioteca...");
       try {
-        const res = await fetch(`${API_URL}?${params.toString()}`);
+        const res = await fetch(API_URL + "?" + params.toString());
         const json = await res.json();
         if (!json.ok) throw new Error(json.error);
         DATA.bibliografia = json.bibliografia || [];
@@ -1396,10 +1793,11 @@
 
     async function procesarAhora() {
       const btn = document.getElementById("btnProcesar");
-      btn.disabled = true;
-      btn.textContent = "⏳ Procesando...";
+      const btnM = document.getElementById("btnProcMob");
+      if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳ Procesando...</span><span></span>"; }
+      if (btnM) { btnM.disabled = true; btnM.textContent = "⏳ Procesando..."; }
       try {
-        const res = await fetch(`${API_URL}?accion=procesar`);
+        const res = await fetch(API_URL + "?accion=procesar");
         const json = await res.json();
         if (!json.ok) throw new Error(json.error);
         toast("⚡ " + json.resultado);
@@ -1407,15 +1805,15 @@
       } catch (e) {
         toast("❌ Error: " + e.message);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "⚡ Procesar";
+        if (btn) { btn.disabled = false; btn.innerHTML = "<span>⚡ Procesar ahora</span><span>→</span>"; }
+        if (btnM) { btnM.disabled = false; btnM.textContent = "⚡ Procesar"; }
       }
     }
 
     function cambiarTab(tab, el) {
       TAB_ACTUAL = tab;
       FILTRO_ACTUAL = "ALL";
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
       el.classList.add("active");
       renderTodo();
     }
@@ -1424,32 +1822,29 @@
       document.getElementById(id).classList.remove("show");
     }
 
-    // Delegación segura de eventos dinámicos
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", function(e) {
       const chip = e.target.closest("[data-filtro]");
-      if (chip) {
-        FILTRO_ACTUAL = chip.dataset.filtro;
-        renderTodo();
-        return;
-      }
+      if (chip) { FILTRO_ACTUAL = chip.dataset.filtro; renderTodo(); return; }
+
       const cap = e.target.closest("[data-capsula]");
-      if (cap) {
-        abrirCapsula(cap.dataset.capsula);
-        return;
-      }
+      if (cap) { abrirCapsula(cap.dataset.capsula); return; }
+
       const rate = e.target.closest("[data-rate]");
-      if (rate) {
-        calificar(rate.dataset.id, rate.dataset.rate);
-        return;
-      }
+      if (rate) { calificar(rate.dataset.id, rate.dataset.rate); return; }
+
       const parc = e.target.closest("[data-parcial]");
-      if (parc) {
-        toggleParcialUI(parc.dataset.parcial);
-        return;
-      }
+      if (parc) { toggleParcialUI(parc.dataset.parcial); return; }
     });
 
-    document.addEventListener("keydown", (e) => {
+    document.getElementById("qSearch").addEventListener("input", renderTodo);
+
+    document.addEventListener("keydown", function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        const inp = document.getElementById("qSearch");
+        inp.focus();
+        inp.select();
+      }
       if (e.key === "Escape") {
         cerrarModal("modalCapsula");
         cerrarModal("modalParciales");
@@ -1458,10 +1853,13 @@
     });
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
     }
 
     initTheme();
+    document.getElementById("vList").classList.toggle("active", VISTA_ACTUAL === "list");
+    document.getElementById("vGrid").classList.toggle("active", VISTA_ACTUAL === "grid");
+
     try {
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
