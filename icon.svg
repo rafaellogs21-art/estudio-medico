@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b1e19" />
+      <stop offset="100%" stop-color="#120d0b" />
+    </linearGradient>
+    <radialGradient id="dune" cx="80%" cy="85%" r="70%">
+      <stop offset="0%" stop-color="#d07a4e" stop-opacity="0.72" />
+      <stop offset="60%" stop-color="#7c4428" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#120d0b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)" />
+  <rect width="512" height="512" rx="116" fill="url(#dune)" />
+  <rect x="116" y="132" width="280" height="248" rx="34" fill="#f5f0e8" />
+  <path d="M156 266h46l22-56 34 102 26-66 18 20h54" fill="none" stroke="#1c1411" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="356" cy="184" r="14" fill="#c86e43" />
+</svg>
