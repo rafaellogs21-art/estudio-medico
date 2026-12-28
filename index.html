@@ -116,14 +116,22 @@
   .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
 
   /* Vista de Estudio */
-  .study-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .study-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .study-title { margin: 0 0 14px; font-size: 1.3rem; font-weight: 800; }
   .section {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
   }
   .section h2 { margin: 0 0 10px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
-  .perlas { margin: 0; padding-left: 18px; }
+  .perlas { margin: 8px 0 0; padding-left: 18px; }
   .perlas li { margin-bottom: 6px; font-size: 0.92rem; }
+
+  details.section summary {
+    cursor: pointer; font-weight: 700; font-size: 0.95rem;
+    color: var(--accent); list-style: none; display: flex; align-items: center; justify-content: space-between;
+  }
+  details.section summary::-webkit-details-marker { display: none; }
+  details.section[open] summary { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
 
   .fc-box {
     border: 1px solid var(--border); border-radius: 12px; padding: 18px;
@@ -155,7 +163,6 @@
 
   .empty { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--card); border: 1px dashed var(--border); border-radius: 14px; }
 
-  /* Modal */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50;
     display: none; align-items: center; justify-content: center; padding: 16px;
@@ -200,7 +207,6 @@
   <div class="empty">Cargando tus micro-cápsulas...</div>
 </main>
 
-<!-- Modal crear cápsula manual -->
 <div class="modal-bg" id="newModal">
   <div class="modal">
     <h3>🧠 Crear micro-cápsula al instante</h3>
@@ -223,7 +229,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwbBJlyb3yuKRWu4s35-nK8
 const STATE = {
   hoy: "",
   capsulas: [],
-  tab: "HOY",      // HOY | TODAS
+  tab: "HOY",
   materia: "ALL",
   query: "",
   activeId: null,
@@ -234,6 +240,20 @@ const STATE = {
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function normDate(v) {
+  if (!v) return "";
+  const s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+  return "";
+}
 
 function toast(msg) {
   const t = $("toast");
@@ -255,8 +275,9 @@ function toggleTheme() {
 }
 
 function isDue(c) {
-  if (!c.proximo_repaso) return true;
-  return String(c.proximo_repaso).slice(0, 10) <= STATE.hoy;
+  const p = normDate(c.proximo_repaso);
+  if (!p) return true;
+  return p <= STATE.hoy;
 }
 
 async function apiPost(payload) {
@@ -273,8 +294,13 @@ async function cargarDatos() {
     const r = await fetch(API_URL + "?accion=listar&t=" + Date.now());
     const d = await r.json();
     if (d.status !== "ok") throw new Error(d.mensaje || "Error de servidor");
-    STATE.hoy = d.hoy || new Date().toISOString().slice(0, 10);
-    STATE.capsulas = (d.capsulas || []).reverse();
+    STATE.hoy = normDate(d.hoy) || normDate(new Date());
+    STATE.capsulas = (d.capsulas || []).map(c => ({
+      ...c,
+      fecha: normDate(c.fecha),
+      ultimo_repaso: normDate(c.ultimo_repaso),
+      proximo_repaso: normDate(c.proximo_repaso)
+    })).reverse();
     render();
   } catch (e) {
     $("app").innerHTML = `<div class="empty">No se pudo conectar con Estudio Médico v2.<br><small>${esc(e.message)}</small></div>`;
@@ -302,13 +328,13 @@ async function calificar(id, calidad) {
     if (d.status !== "ok") throw new Error(d.mensaje);
     const c = STATE.capsulas.find(x => x.id === id);
     if (c && d.resultado) {
-      c.ultimo_repaso  = d.resultado.ultimo_repaso;
-      c.proximo_repaso = d.resultado.proximo_repaso;
+      c.ultimo_repaso  = normDate(d.resultado.ultimo_repaso);
+      c.proximo_repaso = normDate(d.resultado.proximo_repaso);
       c.intervalo      = d.resultado.intervalo;
       c.facilidad      = d.resultado.facilidad;
       c.repeticiones   = d.resultado.repeticiones;
     }
-    toast(`Siguiente repaso: ${d.resultado.proximo_repaso} (${d.resultado.intervalo} d)`);
+    toast(`Siguiente repaso: ${normDate(d.resultado.proximo_repaso)} (${d.resultado.intervalo} d)`);
     STATE.activeId = null;
     render();
   } catch (e) {
@@ -402,7 +428,7 @@ function render() {
       return `<div class="card">
         <div class="card-top">
           <span class="badge">${esc(c.materia)}</span>
-          <span class="badge ${due ? "due" : "ok"}">${due ? "Repasar hoy" : "Próx: " + esc(String(c.proximo_repaso).slice(5, 10))}</span>
+          <span class="badge ${due ? "due" : "ok"}">${due ? "Repasar hoy" : "Próx: " + esc(c.proximo_repaso.slice(5, 10))}</span>
         </div>
         <h3>${esc(c.tema.replace(/_/g, " "))}</h3>
         <p>${esc(c.resumen_corto)}</p>
@@ -434,16 +460,7 @@ function renderStudy() {
     <button class="btn-ghost" style="color:var(--bad)" onclick="borrarCapsula('${esc(c.id)}')">🗑 Eliminar</button>
   </div>
 
-  <div class="section">
-    <h2 style="font-size:1.2rem;margin-bottom:6px;">${esc(c.tema.replace(/_/g, " "))}</h2>
-    <p style="margin:0;color:var(--text);font-size:0.95rem;">${esc(c.resumen_corto)}</p>
-  </div>
-
-  ${(c.perlas && c.perlas.length) ? `
-  <div class="section">
-    <h2>💎 Perlas clínicas</h2>
-    <ul class="perlas">${c.perlas.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-  </div>` : ""}
+  <h1 class="study-title">${esc(c.tema.replace(/_/g, " "))}</h1>
 
   ${fc ? `
   <div class="section">
@@ -452,7 +469,7 @@ function renderStudy() {
       <div class="fc-q">${esc(fc.q)}</div>
       ${STATE.fcFlipped
         ? `<div class="fc-a">${esc(fc.a)}</div>`
-        : `<div style="font-size:0.82rem;color:var(--muted);">Toca la tarjeta para ver la respuesta</div>`}
+        : `<div style="font-size:0.82rem;color:var(--muted);">Intenta responder antes de tocar la tarjeta</div>`}
     </div>
     <div class="fc-nav">
       <button ${STATE.fcIndex === 0 ? "disabled" : ""} onclick="STATE.fcIndex--;STATE.fcFlipped=false;renderStudy()">← Anterior</button>
@@ -476,9 +493,21 @@ function renderStudy() {
     ${STATE.casePicked !== null && caso.explicacion ? `<div class="exp-box"><strong>Explicación:</strong> ${esc(caso.explicacion)}</div>` : ""}
   </div>` : ""}
 
+  <details class="section">
+    <summary>
+      <span>👁️ Ver resumen exprés y perlas clínicas (abrir al final o si te trabas)</span>
+      <span style="font-size:0.8rem;color:var(--muted);">Desplegar ▾</span>
+    </summary>
+    <p style="margin:0 0 10px;font-size:0.94rem;">${esc(c.resumen_corto)}</p>
+    ${(c.perlas && c.perlas.length) ? `
+      <strong style="font-size:0.9rem;">💎 Perlas clínicas</strong>
+      <ul class="perlas">${c.perlas.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    ` : ""}
+  </details>
+
   <div class="section">
     <h2>📈 Calificar repaso (SM-2)</h2>
-    <div style="font-size:0.84rem;color:var(--muted);">Elige qué tan bien dominaste este tema para programar su próximo repaso:</div>
+    <div style="font-size:0.84rem;color:var(--muted);">Califica según qué tan bien recordaste sin abrir el apunte:</div>
     <div class="sm2-bar">
       <button class="sm2-1" onclick="calificar('${esc(c.id)}', 1)">Otra vez (1d)</button>
       <button class="sm2-3" onclick="calificar('${esc(c.id)}', 3)">Difícil</button>
