@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6b3e26">
 <title>Estudio Médico · Micro-Repaso</title>
+<link rel="manifest" href="./manifest.json">
 <style>
   :root {
     --bg: #f6f7f9;
@@ -521,6 +522,7 @@ function renderStudy() {
 
 initTheme();
 cargarDatos();
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
 </script>
 </body>
 </html>
